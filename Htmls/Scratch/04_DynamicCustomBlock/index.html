@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>動態技巧自訂積木｜一起進全國</title>
+<link rel="stylesheet" href="assets/blocks.css">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<div class="layout">
+<nav class="side" aria-label="課程目錄">
+  <b>基本（不用分身）</b>
+  <a href="#l1" data-l="l1"><span class="n">1</span>點一下才算</a>
+  <a href="#l2" data-l="l2"><span class="n">2</span>按鈕動態</a>
+  <a href="#l3" data-l="l3"><span class="n">3</span>平滑移動</a>
+  <a href="#l4" data-l="l4"><span class="n">4</span>故事卡</a>
+  <a href="#l5" data-l="l5"><span class="n">5</span>Q彈出現</a>
+  <a href="#l6" data-l="l6"><span class="n">6</span>選單與廣播</a>
+  <b>進階</b>
+  <a href="#l7" data-l="l7" class="adv"><span class="n">7</span>分身選單</a>
+  <a href="#l8" data-l="l8" class="adv"><span class="n">8</span>停止後的封面</a>
+  <b>綜合</b>
+  <a href="#ch" data-l="ch"><span class="n">★</span>素材挑戰</a>
+</nav>
+
+<main>
+<section class="hero">
+  <h1>動態技巧自訂積木 ✨ 一起進全國</h1>
+  <p>按鈕滑過去會變大、標題 Q 彈跳出來、故事一張一張滑進來、選單一點就換畫面……
+  這些讓作品「看起來很厲害」的小動態，其實都是幾塊積木組成的。這裡把它們拆成 8 個<b>自訂積木</b>，一課學一個。</p>
+  <div class="credit">💜 <b>創意與美術來自李子同學</b>：他把自己的練習專案分享出來，希望幫助大家練習。
+  他的心願是——<b>「希望是靠你們自己去理解，不要照抄」</b>。所以每一課的積木都是空的，要你自己完成！</div>
+</section>
+
+<section class="card">
+  <h2>📦 怎麼用這份教材</h2>
+  <div class="grid2">
+    <div class="box"><h3>每一課的步驟</h3><ol>
+      <li>先玩網頁上的<b>小實驗</b>，看懂這招在做什麼</li>
+      <li>打開 <span class="file">📄 練習/第N課_…_練習.sb3</span>（Scratch 選「檔案 → 從你的電腦挑選」）</li>
+      <li>找到<b>粉紅色的「定義」積木</b>，旁邊的黃色註解寫了任務</li>
+      <li>把積木拼進定義裡，按綠旗測試</li>
+      <li>卡住了再打開「提示」和「積木零件」</li>
+    </ol></div>
+    <div class="box"><h3>什麼是自訂積木？</h3>
+      <p style="margin:0">在「<b>函式積木</b>」（粉紅色）按「建立一個積木」，取名字、加參數，就多了一塊自己的積木。
+      把一大串程式包進去，之後只要一塊積木就能用，程式變短、也不容易錯。</p>
+      <p style="margin:.4em 0 0">⚠ 自訂積木<b>只屬於做它的那個角色</b>。別的角色要用，把整段「定義」拖到那個角色身上複製過去。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================ 第 1 課 -->
+<section class="card lesson" id="l1">
+  <header><span class="no">1</span><h2>點一下才算：「等我被點一下」</h2><span class="tag">感測・控制</span></header>
+  <p class="lead">按鈕最怕「點一下卻算好幾次」。這個積木讓角色<b>等玩家按下再放開</b>，一次點擊只算一次。</p>
+  <div class="grid2">
+    <div class="demo" data-demo="click"><h4>🧪 小實驗：兩顆按鈕各點一下，再試試「按住不放」</h4>
+      <div class="stagebox" style="aspect-ratio:auto;height:170px">
+        <div class="pill" data-k="good" style="left:8%;top:30%;width:38%;height:44%">正確寫法<br><span data-k="gn">0</span> 次</div>
+        <div class="pill" data-k="bad" style="left:54%;top:30%;width:38%;height:44%;background:#FFD6E0;border-color:#E0557A;color:#A3204A">錯誤寫法<br><span data-k="bn">0</span> 次</div>
+      </div>
+      <div class="btnrow"><button class="btn ghost" data-k="reset">歸零</button><span class="readout">錯誤寫法：只要「按著」，每一格（1/30 秒）都 +1</span></div>
+    </div>
+    <div class="box"><h3>🎯 任務</h3>
+      <p style="margin:0">打開 <span class="file">📄 第1課_點一下才算_練習.sb3</span>，完成「正確寫法」角色的 <b>等我被點一下</b>。</p>
+      <p style="margin:.4em 0 0">還沒做好時，左邊按鈕的次數會<b>一直跳</b>（因為積木是空的，一下子就結束了）。做好以後，點一下只會 +1。</p>
+      <p style="margin:.4em 0 0">右邊「錯誤示範」是故意寫錯的，比較看看兩者差在哪。</p>
+    </div>
+  </div>
+  <details><summary>💡 提示 1：要用幾塊積木？</summary>只要 <b>3 塊「等待直到」</b>（控制類），條件從「感測」和「運算」拿。</details>
+  <details><summary>💡 提示 2：三個「等待直到」分別在等什麼？</summary><ol>
+    <li>先等滑鼠<b>放開</b>——剛才按著的那一下不算（例如從選單點進來時手還沒放開）</li>
+    <li>等「<b>碰到鼠標</b>」<b>而且</b>「<b>滑鼠鍵被按下</b>」</li>
+    <li>再等滑鼠<b>放開</b>——放開才算點完，按住不放也只算一次</li></ol></details>
+  <details><summary>🧩 積木零件（順序打亂）</summary><div data-pieces="1"></div></details>
+  <div class="why"><b>為什麼不用「當角色被點擊」？</b> 它很好用，但只能當「帽子」。「等我被點一下」可以放在程式<b>中間</b>：
+  例如「說明 → 等我被點一下 → 開始遊戲」，或放在重複無限次裡一直等下一次點擊。</div>
+  <div class="chk" style="margin-top:12px"><label><input type="checkbox" id="k1a"> 我的「正確寫法」點一下只 +1，按住不放也只 +1</label>
+  <label><input type="checkbox" id="k1b"> 我能說出錯誤寫法為什麼會一直加</label></div>
+</section>
+
+<!-- ================================================================ 第 2 課 -->
+<section class="card lesson" id="l2">
+  <header><span class="no">2</span><h2>按鈕動態：「按鈕動態 (平常大小)」</h2><span class="tag">外觀・運算</span></header>
+  <p class="lead">滑鼠移到按鈕上，按鈕<b>慢慢變大、變亮</b>；移開又<b>慢慢縮回去</b>。玩家一看就知道「這個可以點」。</p>
+  <div class="grid2">
+    <div class="demo" data-demo="hover"><h4>🧪 小實驗：滑鼠移到按鈕上，再移開</h4>
+      <div class="stagebox" style="aspect-ratio:auto;height:170px">
+        <div class="pill" data-k="btn" style="left:50%;top:50%;width:150px;height:60px">setting</div>
+      </div>
+      <div class="slider">每次走剩下的 1/<input type="range" data-k="div" min="1" max="20" value="5"><output data-k="dv">5</output></div>
+      <div class="readout" data-k="out"></div>
+    </div>
+    <div class="box"><h3>🎯 任務</h3>
+      <p style="margin:0">打開 <span class="file">📄 第2課_按鈕動態_練習.sb3</span>，完成 <b>按鈕動態 (平常大小)</b>。</p>
+      <p style="margin:.4em 0 0">這個積木<b>只做一小步</b>，所以要放在「重複無限次」裡呼叫（練習檔已經放好了）。</p>
+      <p style="margin:.4em 0 0">把小實驗的「1/5」拉到 1 和 20 試試看，哪個最舒服？</p>
+    </div>
+  </div>
+  <details><summary>💡 提示 1：整體架構</summary>一塊「<b>如果 … 那麼 … 否則</b>」：條件是「碰到鼠標？」。
+  兩邊各兩塊：一塊改尺寸、一塊設亮度。</details>
+  <details><summary>💡 提示 2：「慢慢靠近」的公式</summary>
+    <p style="margin:0"><b>尺寸改變 ((目標 − 尺寸) ÷ 5)</b>。離目標越遠走越多、越近走越少，所以會「柔柔地停下來」。</p>
+    <p style="margin:.3em 0 0">碰到時目標＝<b>平常大小 × 1.1</b>（亮度 10）；沒碰到時目標＝<b>平常大小</b>（亮度 0）。</p></details>
+  <details><summary>🧩 積木零件（順序打亂）</summary><div data-pieces="2"></div></details>
+  <div class="why"><b>為什麼要有「平常大小」參數？</b> 不同按鈕本來就不一樣大。左下角小箭頭平常 50%，滑過去變 55%；
+  選單按鈕平常 100%，滑過去變 110%。同一塊積木就能用在所有按鈕上。</div>
+  <div class="chk" style="margin-top:12px"><label><input type="checkbox" id="k2a"> 滑鼠移上去會慢慢變大變亮、移開會慢慢變回來</label>
+  <label><input type="checkbox" id="k2b"> 我知道「÷5」改成「÷2」或「÷20」會怎樣</label></div>
+</section>
+
+<!-- ================================================================ 第 3 課 -->
+<section class="card lesson" id="l3">
+  <header><span class="no">3</span><h2>平滑移動：「平滑移到 x: ( ) y: ( )」</h2><span class="tag">動作・運算</span></header>
+  <p class="lead">內建的「滑行 1 秒」是<b>等速</b>的，看起來有點機械。這招<b>一開始快、越靠近越慢</b>，像真的東西停下來。</p>
+  <div class="grid2">
+    <div class="demo" data-demo="smooth"><h4>🧪 小實驗：在舞台上點任何地方</h4>
+      <div class="stagebox">
+        <div class="pill" data-k="g" style="width:46px;height:46px;transform:translate(-50%,-50%);background:#EEE;border-color:#AAA;color:#777">滑</div>
+        <div class="pill" data-k="a" style="width:46px;height:46px;transform:translate(-50%,-50%)">平</div>
+      </div>
+      <div class="readout" data-k="out" style="margin-top:6px">紫色「平」＝平滑移動；灰色「滑」＝內建滑行 1 秒</div>
+    </div>
+    <div class="box"><h3>🎯 任務</h3>
+      <p style="margin:0">打開 <span class="file">📄 第3課_平滑移動_練習.sb3</span>，完成 <b>平滑移到 x: (目標x) y: (目標y)</b>。</p>
+      <p style="margin:.4em 0 0">按<kbd>空白鍵</kbd>，題目卡會輪流移到 3 個位置。移動中再按一次，它會從半路改去新位置。</p>
+    </div>
+  </div>
+  <details><summary>💡 提示 1：用哪種重複？</summary>「<b>重複直到</b>」：一直走，直到「x 差不到 1」<b>而且</b>「y 差不到 1」。最後再「<b>定位到</b> 目標x 目標y」把最後一點點補齊。</details>
+  <details><summary>💡 提示 2：「差不到 1」怎麼寫？</summary><b>絕對值 (目標x − x座標) &lt; 1</b>。「絕對值」在運算類的「(  ) 數值」下拉選單裡，它把負數變正數，不管目標在左邊還右邊都能用。</details>
+  <details><summary>💡 提示 3：每一格走多少？</summary><b>x 改變 ((目標x − x座標) ÷ 4)</b>，y 也一樣。和第 2 課是同一個道理！</details>
+  <details><summary>🧩 積木零件（順序打亂）</summary><div data-pieces="3"></div></details>
+  <div class="warn">⚠ <b>目標不要放在舞台外面。</b> Scratch 不讓角色整個跑出舞台，角色到不了目標，「重複直到」就永遠停不下來。</div>
+  <div class="chk" style="margin-top:12px"><label><input type="checkbox" id="k3a"> 按空白鍵，題目卡會先快後慢地停在 3 個位置</label>
+  <label><input type="checkbox" id="k3b"> 我知道為什麼要用「絕對值」和「&lt; 1」，而不是「= 目標」</label></div>
+</section>
+
+<!-- ================================================================ 第 4 課 -->
+<section class="card lesson" id="l4">
+  <header><span class="no">4</span><h2>故事卡：「故事卡 (第幾張)」</h2><span class="tag">外觀・動作</span><span class="tag">時間緊迫時遊戲組適合</span></header>
+  <p class="lead">一張故事圖<b>從上面滑下來、慢慢出現</b>，停一下，再<b>往下滑走、慢慢消失</b>。片頭故事一下子就有質感。</p>
+  <div class="grid2">
+    <div class="demo" data-demo="card"><h4>🧪 小實驗：三張故事卡</h4>
+      <div class="stagebox"><div class="pill" data-k="card" style="left:50%;width:56%;height:56%;transform:translate(-50%,-50%);font-size:1.4rem">故事 1</div></div>
+      <div class="btnrow"><button class="btn" data-k="play">▶ 播放</button><span class="readout" data-k="out"></span></div>
+    </div>
+    <div class="box"><h3>🎯 任務</h3>
+      <p style="margin:0">打開 <span class="file">📄 第4課_故事卡_練習.sb3</span>，完成 <b>故事卡 (第幾張)</b>，分成 3 段：</p>
+      <ol><li><b>滑進來</b>：從 y=150 出發，每格走剩下的 1/8，同時幻影 −4</li>
+      <li><b>停住</b>：幻影 0、y 設為 0，等 1.5 秒</li>
+      <li><b>滑出去</b>：往 y=−150 走，每格走剩下的 1/8，同時幻影 +3；最後隱藏、幻影設回 0</li></ol>
+    </div>
+  </div>
+  <details><summary>💡 提示 1：換造型為什麼要「字串組合」？</summary>
+    參數「第幾張」是<b>數字</b>。「造型換成 (數字)」會被當成「<b>第幾個造型</b>」，不是「名稱叫 1 的造型」。
+    用「字串組合 (第幾張) ( )」（後面留空白）把它變成<b>文字</b>，才會照名稱找。這次造型剛好照順序排所以看不出差別，但造型一調換就會出錯！</details>
+  <details><summary>💡 提示 2：兩個「重複直到」的條件</summary>滑進來：<b>絕對值 (y座標) &lt; 1</b>。滑出去：<b>y座標 &lt; −149</b>（往 −150 靠近，差不到 1 就停）。</details>
+  <details><summary>🧩 積木零件（順序打亂）</summary><div data-pieces="4"></div></details>
+  <div class="why"><b>為什麼最後要把幻影設回 0？</b>「隱藏」和「幻影」是兩回事。不還原的話，下次「顯示」會是透明的，看起來像程式壞掉。</div>
+  <div class="chk" style="margin-top:12px"><label><input type="checkbox" id="k4a"> 三張故事卡依序滑進來、停住、滑出去</label>
+  <label><input type="checkbox" id="k4b"> 我知道「造型換成 (數字)」和「造型換成 (文字)」的差別</label></div>
+</section>
+
+<!-- ================================================================ 第 5 課 -->
+<section class="card lesson" id="l5">
+  <header><span class="no">5</span><h2>Q彈出現：「Q彈出現」＋「搖擺」</h2><span class="tag">外觀・變數</span><span class="tag">加分技巧</span></header>
+  <p class="lead">標題從小變大，<b>衝過頭再彈回來</b>，像果凍一樣 Q 彈。這是原作者最得意的「機密」技巧！</p>
+  <div class="grid2">
+    <div class="demo" data-demo="q"><h4>🧪 小實驗：調整「拉力」和「衝勁」，看曲線怎麼變</h4>
+      <div class="stagebox" style="aspect-ratio:auto;height:140px"><div class="pill" data-k="box" style="left:50%;top:50%;width:150px;height:62px;font-size:1.2rem">進全國賽</div></div>
+      <div class="slider">拉力：(100 − 尺寸) ÷<input type="range" data-k="pull" min="2" max="12" step="1" value="5"><output data-k="pv">5</output></div>
+      <div class="slider">衝勁留下：Q彈 ×<input type="range" data-k="keep" min="0" max="0.98" step="0.02" value="0.8"><output data-k="kv">0.8</output></div>
+      <canvas class="plot" aria-label="尺寸隨時間變化的曲線"></canvas>
+      <div class="btnrow"><button class="btn" data-k="play">▶ 彈一次</button><span class="readout" data-k="out"></span></div>
+    </div>
+    <div class="box"><h3>🎯 任務</h3>
+      <p style="margin:0">打開 <span class="file">📄 第5課_Q彈出現_練習.sb3</span>，完成 <b>Q彈出現</b>。加分：完成 <b>搖擺</b>。</p>
+      <p style="margin:.4em 0 0">變數 <b>Q彈</b> 是「這一格要長大多少」，也就是<b>速度</b>。每一格：</p>
+      <p style="margin:.3em 0;text-align:center"><b>Q彈 = (100 − 尺寸) ÷ 5 ＋ Q彈 × 0.8</b><br>尺寸改變 Q彈</p>
+      <ul><li><b>(100 − 尺寸) ÷ 5</b>：把尺寸拉回 100 的「拉力」</li><li><b>Q彈 × 0.8</b>：上一格的「衝勁」留下 8 成</li></ul>
+      <p style="margin:.3em 0 0">衝勁讓它衝過 100，拉力再把它拉回來，來回幾次就停了。</p>
+    </div>
+  </div>
+  <details><summary>💡 提示 1：開始前要準備什麼？</summary>尺寸設為 50、幻影 100、顯示、<b>Q彈 設為 0</b>（不歸零的話，會帶著上一次的衝勁）。</details>
+  <details><summary>💡 提示 2：什麼時候停？</summary>重複直到 <b>四捨五入(尺寸) = 100 而且 四捨五入(Q彈) = 0</b>。只看尺寸不夠：衝過頭時也會經過 100！停下來後把尺寸設成 100、幻影設成 0。</details>
+  <details><summary>💡 提示 3：搖擺</summary>面朝 <b>((sin 數值 (計時器 × 100)) × 10) + 90</b> 度。sin 會在 −1～1 之間來回，乘 10＝左右擺 10 度。角色的旋轉方式要是「可旋轉」。</details>
+  <details><summary>🧩 積木零件（順序打亂）</summary><div data-pieces="5"></div></details>
+  <div class="warn">⚠ 建立變數「Q彈」時要選 <b>「僅適用當前角色」</b>。如果好幾個角色（或分身）共用同一個 Q彈，會互相干擾。<br>
+  ⚠ 小實驗把「衝勁」拉到 0.98 試試：衝勁太大，彈很久都停不下來。</div>
+  <div class="chk" style="margin-top:12px"><label><input type="checkbox" id="k5a"> 標題會衝過頭再彈回 100%，最後停住</label>
+  <label><input type="checkbox" id="k5b"> 我能說出「拉力」和「衝勁」各是哪一部分</label>
+  <label><input type="checkbox" id="k5c"> （加分）標題會一直左右搖擺</label></div>
+</section>
+
+<!-- ================================================================ 第 6 課 -->
+<section class="card lesson" id="l6">
+  <header><span class="no">6</span><h2>選單與廣播：把整個作品串起來</h2><span class="tag">事件・廣播</span><span class="tag">很重要</span></header>
+  <p class="lead">前面學的積木都是「零件」，這一課把它們組成<b>完整架構</b>：選單 → 遊戲 → 回選單，每個畫面有自己的背景音樂，還能關掉音樂。</p>
+  <div class="box" style="margin-top:12px"><h3>🗺️ 誰廣播、誰接收</h3>
+    <div class="flow"><span class="node stage">🎬 舞台（導演）</span><span class="arr">→</span><span class="msg">選單</span><span class="arr">→</span>
+      <span class="node">標誌・遊戲1按鈕・遊戲2按鈕・音樂按鈕 出現</span></div>
+    <div class="flow"><span class="node">遊戲1按鈕 被點一下</span><span class="arr">→</span><span class="msg">選單消失</span><span class="msg">遊戲1</span><span class="arr">→</span>
+      <span class="node">選單藏起來</span><span class="node">遊戲1畫面・回選單 出現</span><span class="node stage">舞台換背景、換音樂</span></div>
+    <div class="flow"><span class="node">回選單 被點一下</span><span class="arr">→</span><span class="msg">遊戲結束</span><span class="msg">選單</span><span class="arr">→</span>
+      <span class="node">遊戲畫面藏起來，選單回來</span></div>
+    <div class="flow"><span class="node">音樂按鈕 被點一下</span><span class="arr">→</span><span class="node">音樂 1↔0</span><span class="arr">→</span><span class="msg">音樂開關</span><span class="arr">→</span>
+      <span class="node">每個有聲音的角色：音量設為 (音樂 × 100)</span></div>
+  </div>
+  <div class="grid2">
+    <div class="box"><h3>🎯 任務</h3>
+      <p style="margin:0">打開 <span class="file">📄 第6課_選單與廣播_練習.sb3</span>。廣播、角色、造型、第 1～2 課的積木都準備好了，
+      每個角色和舞台上都有一個<b>空的綠旗帽子＋任務註解</b>，照著寫出程式。</p>
+      <p style="margin:.4em 0 0">建議順序：舞台 → 遊戲1按鈕 → 遊戲1畫面 → 回選單（先讓「選單 ↔ 遊戲1」能來回），再做遊戲2和音樂。</p>
+    </div>
+    <div class="box"><h3>🎵 每個畫面的背景音樂（舞台）</h3>
+      <p style="margin:0">當收到「選單」：<br>① <b>停止 這個舞台的其它程式</b>（把上一首停掉）<br>② 背景換成「選單」<br>③ 重複無限次：播放音效 (Xylo1) <b>直到結束</b></p>
+      <p style="margin:.4em 0 0">遊戲1、遊戲2 也一樣，換成別首歌。</p>
+    </div>
+  </div>
+  <details><summary>💡 提示 1：一個角色可以有兩段「當收到選單」嗎？</summary>可以！按鈕一段負責「出現＋一直做按鈕動態」（重複無限次），另一段負責「等我被點一下 → 廣播」。
+  兩件事要同時做，就分成兩段。</details>
+  <details><summary>💡 提示 2：為什麼要先廣播「選單消失」再廣播「遊戲1」？</summary>先把選單藏起來，畫面才不會疊在一起。每個角色只管自己：收到「選單消失」就隱藏、收到「遊戲1」就出現。</details>
+  <details><summary>💡 提示 3：音量為什麼每個角色都要設？</summary>Scratch 的音量是<b>每個角色自己的</b>。舞台關了，按鈕的點擊聲還是會響。所以大家都要收「音樂開關」。</details>
+  <div class="warn">⚠ 音樂按鈕用「說出」，不要用「說出…持續 1 秒」：持續 1 秒的時候程式卡住，這 1 秒內再點都沒反應。</div>
+  <div class="chk" style="margin-top:12px"><label><input type="checkbox" id="k6a"> 選單 → 遊戲1 → 回選單 → 遊戲2 → 回選單，都能來回</label>
+  <label><input type="checkbox" id="k6b"> 每個畫面有自己的背景音樂，不會兩首一起播</label>
+  <label><input type="checkbox" id="k6c"> 音樂按鈕能把所有聲音關掉、再打開</label></div>
+</section>
+
+<!-- ================================================================ 第 7 課 -->
+<section class="card lesson adv" id="l7">
+  <header><span class="no">7</span><h2>進階：分身選單＋彩帶</h2><span class="tag adv">進階・分身</span></header>
+  <p class="lead">第 6 課用 4 個角色做 4 顆按鈕。學會<b>分身</b>，<b>1 個角色、4 個造型</b>就能做出 4 顆按鈕；答對時再用分身撒彩帶。</p>
+  <p style="margin:0">覺得太難可以先跳過，第 6 課的做法一樣能完成完整作品。</p>
+  <div class="grid2">
+    <div class="box"><h3>🔢 分身怎麼知道自己是哪一顆？</h3>
+      <p style="margin:0">本體每建立一個分身前先換造型，分身就會<b>帶著那個造型</b>出生。分身看自己的「<b>造型編號</b>」決定位置和工作：</p>
+      <table class="t"><tr><th>造型編號</th><th>y = 115 − 編號 × 52</th><th>被點一下時</th></tr>
+        <tr><td>1 標誌</td><td>63</td><td>不用點</td></tr><tr><td>2</td><td>11</td><td>廣播 遊戲2</td></tr>
+        <tr><td>3</td><td>−41</td><td>廣播 遊戲1</td></tr><tr><td>4 setting</td><td>−93</td><td>音樂開關</td></tr></table>
+    </div>
+    <div class="box"><h3>🎯 任務</h3>
+      <p style="margin:0">打開 <span class="file">📄 第7課_進階_分身選單_練習.sb3</span>。舞台、遊戲2、回選單已經寫好；
+      你要完成<b>選單</b>和<b>遊戲1</b>兩個角色（任務寫在它們的註解裡）。第 1～3 課的積木已經放好可以直接用。</p>
+      <p style="margin:.4em 0 0">遊戲1 是是非題：○ 和 ✕ 也是分身；答對時用分身撒 20 個彩帶，彩帶受「重力」往下掉（速度y 每格 −1）。</p>
+    </div>
+  </div>
+  <div class="warn">⚠ <b>分身也會收到廣播！</b>「當收到選單 → 建立分身」如果不擋，分身也會建立分身，選單每出現一次按鈕就變兩倍。
+  用一個「僅適用當前角色」的變數 <b>是分身</b>：本體是 0、分身一出生就設成 1，只有 是分身＝0 才建立分身。</div>
+  <div class="warn">⚠ <b>「撒彩帶」要勾「執行時不重新整理畫面」</b>（建立自訂積木時的選項）。不勾的話「重複 20 次 建立分身」每一格只建 1 個，
+  本體會以彩帶造型（一個小點）停留快 1 秒，看起來像圖不見了。</div>
+  <details><summary>🧩 「撒彩帶」積木零件（順序打亂）</summary><div data-pieces="7"></div></details>
+  <div class="chk" style="margin-top:12px"><label><input type="checkbox" id="k7a"> 1 個角色做出 4 顆按鈕，從下面平滑升到位置</label>
+  <label><input type="checkbox" id="k7b"> 選單來回好幾次，按鈕還是 4 顆（沒有越生越多）</label>
+  <label><input type="checkbox" id="k7c"> 答對會撒彩帶，彩帶掉出畫面會自己刪掉</label></div>
+</section>
+
+<!-- ================================================================ 第 8 課 -->
+<section class="card lesson adv" id="l8">
+  <header><span class="no">8</span><h2>進階：按停止後自動出現封面</h2><span class="tag adv">進階・黑科技</span></header>
+  <p class="lead">按下紅色的<b>停止</b>鈕，作品畫面會自己淡入一張封面。別人看到你的作品時，第一眼就是漂亮的封面！</p>
+  <div class="grid2">
+    <div class="demo" data-demo="cover"><h4>🧪 小實驗：按綠旗，再按停止</h4>
+      <div class="stagebox" style="aspect-ratio:auto;height:150px;display:grid;place-items:center">
+        <div class="readout" style="font-size:1.05rem;text-align:center">計時器 <span data-k="t">0</span><br>追計時器 <span data-k="c">0</span><br>計時器 &gt; 追計時器？<span data-k="cond"></span></div>
+        <div data-k="cover" style="position:absolute;inset:0;display:grid;place-items:center;background:#F3EDFF;font-size:1.6rem;font-weight:900;color:#8A5CF6;opacity:1;pointer-events:none">⭐ 封面 ⭐</div>
+      </div>
+      <div class="btnrow"><button class="btn" data-k="go" style="background:#4CBF56;box-shadow:0 3px 0 #2E8B3A">⚑ 綠旗</button><button class="btn" data-k="stop" style="background:#E0557A;box-shadow:0 3px 0 #A3204A">⬣ 停止</button></div>
+    </div>
+    <div class="box"><h3>🎯 任務</h3>
+      <p style="margin:0">打開 <span class="file">📄 第8課_進階_停止後的封面_練習.sb3</span>，幫「封面」角色寫兩段程式：</p>
+      <ol><li>綠旗：隱藏，<b>重複無限次</b>：追計時器 設為 (計時器)</li>
+      <li>事件類的「<b>當 [計時器] &gt; ( )</b>」放進「追計時器」：封面淡入；再用分身讓兩行字滑進來</li></ol>
+      <p style="margin:.3em 0 0">先自己想想看：程式在跑時，第 2 段為什麼不會啟動？</p>
+    </div>
+  </div>
+  <details><summary>💡 想不通再打開：為什麼停止了還會動？</summary>
+    <p style="margin:0">「當 … &gt; …」這種帽子積木，Scratch <b>每一格都會檢查</b>，就算按了停止也一樣。條件從「不成立」變成「成立」的那一刻，它就啟動。</p>
+    <p style="margin:.3em 0 0">程式在跑的時候，每一格都讓「追計時器」追上計時器，所以「計時器 &gt; 追計時器」一直不成立。
+    按下停止，負責「追」的迴圈停了，計時器卻還在走，很快就超過 → 帽子積木啟動 → 封面出現！</p></details>
+  <div class="chk" style="margin-top:12px"><label><input type="checkbox" id="k8a"> 按停止後封面會淡入，兩行字滑到中間</label>
+  <label><input type="checkbox" id="k8b"> 再按綠旗，封面會藏起來</label>
+  <label><input type="checkbox" id="k8c"> 我能用自己的話說出它為什麼會動</label></div>
+</section>
+
+<!-- ================================================================ 素材挑戰 -->
+<section class="card lesson" id="ch">
+  <header><span class="no">★</span><h2>素材挑戰：只有素材，沒有程式</h2><span class="tag">綜合</span></header>
+  <p class="lead">這是原作者的點子：打開 <span class="file">📄 練習/素材挑戰.sb3</span>，裡面有他畫的<b>所有背景、角色、音效</b>，但<b>一塊程式都沒有</b>。
+  用你的創意，寫出一個<b>架構完整</b>的程式——不用是遊戲，只要能串起來就好。</p>
+  <div class="grid2">
+    <div class="box"><h3>✅ 必做</h3>
+      <div class="chk">
+        <label><input type="checkbox" id="kca"> 綠旗後有開場（標題或故事）</label>
+        <label><input type="checkbox" id="kcb"> 有選單，至少兩個選項</label>
+        <label><input type="checkbox" id="kcc"> 用<b>廣播</b>切換畫面，每個畫面都能<b>回到選單</b></label>
+        <label><input type="checkbox" id="kcd"> 每段程式最上面有註解，寫這段在做什麼</label>
+      </div></div>
+    <div class="box"><h3>⭐ 加分（用上前面學的積木）</h3>
+      <div class="chk">
+        <label><input type="checkbox" id="kce"> 按鈕動態、等我被點一下</label>
+        <label><input type="checkbox" id="kcf"> 平滑移動或故事卡</label>
+        <label><input type="checkbox" id="kcg"> Q彈出現、搖擺</label>
+        <label><input type="checkbox" id="kch"> 每個畫面有自己的背景音樂，可以關音樂</label>
+        <label><input type="checkbox" id="kci"> 分身選單、彩帶、停止後的封面</label>
+      </div></div>
+  </div>
+  <div class="why">💜 原作者的話：「希望是靠他們自己去理解。」<br>做不出來時，回到前面各課看小實驗和提示，自己想通的才會變成你的。複賽現場沒有範例可以看喔！</div>
+</section>
+
+<footer>動態技巧自訂積木 ・ 創意與美術：李子同學 ・ 積木零件由 .sb3 自動轉出（tools/export_blocks.py）</footer>
+</main>
+</div>
+<script src="assets/blk.js"></script>
+<script src="assets/pieces.js"></script>
+<script src="assets/demos.js"></script>
+</body>
+</html>

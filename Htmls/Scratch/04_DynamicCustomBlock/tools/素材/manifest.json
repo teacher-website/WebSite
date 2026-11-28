@@ -1,0 +1,468 @@
+{
+ "Stage": {
+  "costumes": [
+   {
+    "name": "開場",
+    "file": "7da0638d868ee44b72d8c06aba4893a3.svg",
+    "fmt": "svg",
+    "cx": 249.39999389648438,
+    "cy": 182.60000610351562,
+    "res": 1
+   },
+   {
+    "name": "選單",
+    "file": "c3db1264689ba5abe4e4a33ce0fba313.svg",
+    "fmt": "svg",
+    "cx": 212.02253,
+    "cy": 192.226015,
+    "res": 1
+   },
+   {
+    "name": "遊戲",
+    "file": "b5f0a492ee792095a63da22a43f5c9cd.svg",
+    "fmt": "svg",
+    "cx": 212.02253,
+    "cy": 192.226015,
+    "res": 1
+   },
+   {
+    "name": "故事",
+    "file": "14e46ec3e2ba471c2adfe8f119052307.svg",
+    "fmt": "svg",
+    "cx": 0,
+    "cy": 0,
+    "res": 1
+   }
+  ],
+  "sounds": [
+   {
+    "name": "Xylo1",
+    "file": "66e688bed5934076b8b31b6332375e7a.wav",
+    "fmt": "wav",
+    "rate": 48000,
+    "sampleCount": 519751
+   },
+   {
+    "name": "Eggs",
+    "file": "631f5fb7ebb3561fa69f53b1efa38d4d.wav",
+    "fmt": "wav",
+    "rate": 48000,
+    "sampleCount": 732075
+   },
+   {
+    "name": "Kick Back",
+    "file": "6d81726eeb4878a6b3389393816fc958.wav",
+    "fmt": "wav",
+    "rate": 48000,
+    "sampleCount": 97317
+   },
+   {
+    "name": "Dance Snare Beat",
+    "file": "8f6f284cada97f064b118b6b8266e4d7.wav",
+    "fmt": "wav",
+    "rate": 48000,
+    "sampleCount": 384838
+   }
+  ]
+ },
+ "開場": {
+  "costumes": [
+   {
+    "name": "1",
+    "file": "52e8bca713110bc82c9984648ea3aa32.svg",
+    "fmt": "svg",
+    "cx": 139.6999969482422,
+    "cy": 66.79999305175781,
+    "res": 1
+   },
+   {
+    "name": "2",
+    "file": "9db2896201bcd80845e1fdc1955f190e.svg",
+    "fmt": "svg",
+    "cx": 195.94595000000004,
+    "cy": 190.89602000000002,
+    "res": 1
+   },
+   {
+    "name": "3",
+    "file": "14e46ec3e2ba471c2adfe8f119052307.svg",
+    "fmt": "svg",
+    "cx": 0,
+    "cy": 0,
+    "res": 1
+   }
+  ],
+  "sounds": [
+   {
+    "name": "Zoop",
+    "file": "01f5372ddac43001a2db4c82d71f37bb.wav",
+    "fmt": "wav",
+    "rate": 48000,
+    "sampleCount": 12033
+   },
+   {
+    "name": "Dance Celebrate",
+    "file": "98d304e1fe40c96bbe24365915022a30.wav",
+    "fmt": "wav",
+    "rate": 48000,
+    "sampleCount": 385214
+   }
+  ]
+ },
+ "選單": {
+  "costumes": [
+   {
+    "name": "1",
+    "file": "807cad4b6ef36f582fbb77ad18a5589d.svg",
+    "fmt": "svg",
+    "cx": 87.16820343481749,
+    "cy": 64.46624682832294,
+    "res": 1
+   },
+   {
+    "name": "2",
+    "file": "9a41564aa49cdb807ec2fec19fd4a965.svg",
+    "fmt": "svg",
+    "cx": 85.96782883624405,
+    "cy": 26.90513553696661,
+    "res": 1
+   },
+   {
+    "name": "3",
+    "file": "49c6400816a0651ce0ab431ff1443d73.svg",
+    "fmt": "svg",
+    "cx": 87.8301239852996,
+    "cy": 42.712234265434745,
+    "res": 1
+   },
+   {
+    "name": "4",
+    "file": "1869ad3a59028c16256ae89ab78c196d.svg",
+    "fmt": "svg",
+    "cx": 88.86857314584938,
+    "cy": 30.116135654210723,
+    "res": 1
+   },
+   {
+    "name": "5",
+    "file": "3029f531350bdde53322b8ae2cda0832.svg",
+    "fmt": "svg",
+    "cx": 77.89843442135441,
+    "cy": 27.712330698937166,
+    "res": 1
+   },
+   {
+    "name": "6",
+    "file": "6a49e6de0d708cf7576c318c95e6f36a.svg",
+    "fmt": "svg",
+    "cx": 77.89843913203163,
+    "cy": 27.712329015497772,
+    "res": 1
+   }
+  ],
+  "sounds": [
+   {
+    "name": "Wood Tap",
+    "file": "de5b41c7080396986873d97e9e47acf6.wav",
+    "fmt": "wav",
+    "rate": 22050,
+    "sampleCount": 3049
+   },
+   {
+    "name": "Low Whoosh",
+    "file": "d42f096c89764484a442046f4342c9ad.wav",
+    "fmt": "wav",
+    "rate": 22050,
+    "sampleCount": 12193
+   },
+   {
+    "name": "Wobble",
+    "file": "5af7e2c2490e4e94daa015c5f0cfb3ee.wav",
+    "fmt": "wav",
+    "rate": 48000,
+    "sampleCount": 70217
+   }
+  ]
+ },
+ "故事": {
+  "costumes": [
+   {
+    "name": "1",
+    "file": "09719127e74b6a18fcd5d8534c662fd5.svg",
+    "fmt": "svg",
+    "cx": 146.84070233171877,
+    "cy": 175.30612003348037,
+    "res": 1
+   },
+   {
+    "name": "2",
+    "file": "fc90e979f1cd7eef04c082aee063cfb5.svg",
+    "fmt": "svg",
+    "cx": 230.2000069482422,
+    "cy": 103.50026857249595,
+    "res": 1
+   },
+   {
+    "name": "3",
+    "file": "b69fcf46e34b9028f69d42d00ac1f315.svg",
+    "fmt": "svg",
+    "cx": 184.3155394401988,
+    "cy": 123.2500088286306,
+    "res": 1
+   },
+   {
+    "name": "1跳過",
+    "file": "2f7fe10ffb40bb0dc89928fed68cda0d.svg",
+    "fmt": "svg",
+    "cx": 76.20216956322932,
+    "cy": 39.29287985492496,
+    "res": 1
+   }
+  ],
+  "sounds": [
+   {
+    "name": "Slide Whistle",
+    "file": "b10e076b1ae203b4fb27fc05ddcffe20.wav",
+    "fmt": "wav",
+    "rate": 48000,
+    "sampleCount": 18111
+   }
+  ]
+ },
+ "遊戲1": {
+  "costumes": [
+   {
+    "name": "題目",
+    "file": "9251d2f00fa64473edfd36befabf4ab4.svg",
+    "fmt": "svg",
+    "cx": 237.75764962434826,
+    "cy": 177.32953845969362,
+    "res": 1
+   },
+   {
+    "name": "O",
+    "file": "c3b1c846a7023447f927de946fe17680.svg",
+    "fmt": "svg",
+    "cx": 70.60007323054853,
+    "cy": 37.12882599115122,
+    "res": 1
+   },
+   {
+    "name": "X",
+    "file": "6125e4e491fa463ea02ce832e2f0cd56.svg",
+    "fmt": "svg",
+    "cx": 70.600075,
+    "cy": 37.12882954287349,
+    "res": 1
+   },
+   {
+    "name": "X2",
+    "file": "21a74b115cf860fde8da27c2e3416333.svg",
+    "fmt": "svg",
+    "cx": 70.600075,
+    "cy": 37.12882954287349,
+    "res": 1
+   },
+   {
+    "name": "結束",
+    "file": "7f4d91bbd062156bb6af0bea2b141513.svg",
+    "fmt": "svg",
+    "cx": 177.0690250104658,
+    "cy": 113.45994506170662,
+    "res": 1
+   },
+   {
+    "name": "彩帶",
+    "file": "b2f22da0022d942f7db8e46d11fe9b52.svg",
+    "fmt": "svg",
+    "cx": 2.5906361342435105,
+    "cy": 2.5269751924063826,
+    "res": 1
+   }
+  ],
+  "sounds": [
+   {
+    "name": "Wood Tap",
+    "file": "de5b41c7080396986873d97e9e47acf6.wav",
+    "fmt": "wav",
+    "rate": 22050,
+    "sampleCount": 3049
+   },
+   {
+    "name": "Clang",
+    "file": "4102d78dc98ae81448b140f35fd73e80.wav",
+    "fmt": "wav",
+    "rate": 22050,
+    "sampleCount": 27433
+   },
+   {
+    "name": "Connect",
+    "file": "9aad12085708ccd279297d4bea9c5ae0.wav",
+    "fmt": "wav",
+    "rate": 22050,
+    "sampleCount": 23369
+   }
+  ]
+ },
+ "遊戲2": {
+  "costumes": [
+   {
+    "name": "1",
+    "file": "e8fd5c49d98ba7da3dca15bfd45194db.svg",
+    "fmt": "svg",
+    "cx": 170.1999969482422,
+    "cy": 88.98515800765566,
+    "res": 1
+   },
+   {
+    "name": "2",
+    "file": "a2af79a2d6f90d13e449f66c45dcab6a.svg",
+    "fmt": "svg",
+    "cx": 101.3012,
+    "cy": 38.88456384033199,
+    "res": 1
+   },
+   {
+    "name": "3",
+    "file": "14cf667713f8d1d8d9be8021f8f0090d.svg",
+    "fmt": "svg",
+    "cx": 101.3012,
+    "cy": 47.30000305175781,
+    "res": 1
+   },
+   {
+    "name": "4",
+    "file": "e6afec5a9356a961429d280d8f64b4e3.svg",
+    "fmt": "svg",
+    "cx": 126.4692,
+    "cy": 38.88456497192382,
+    "res": 1
+   },
+   {
+    "name": "5",
+    "file": "65b8b4262a5723da2cbd842d32e21aa9.svg",
+    "fmt": "svg",
+    "cx": 126.46885,
+    "cy": 39.46660497192383,
+    "res": 1
+   },
+   {
+    "name": "6",
+    "file": "154cf9c4a0604622732177452d66e6c2.svg",
+    "fmt": "svg",
+    "cx": 101.3012,
+    "cy": 38.88456556179872,
+    "res": 1
+   },
+   {
+    "name": "7",
+    "file": "4105a78822d836e6560ec74323da094c.svg",
+    "fmt": "svg",
+    "cx": 101.3012,
+    "cy": 38.88456675462734,
+    "res": 1
+   },
+   {
+    "name": "8",
+    "file": "e6afec5a9356a961429d280d8f64b4e3.svg",
+    "fmt": "svg",
+    "cx": 126.4692,
+    "cy": 38.88456497192382,
+    "res": 1
+   },
+   {
+    "name": "9",
+    "file": "3211e316acb158cc6667cb74311aaf67.svg",
+    "fmt": "svg",
+    "cx": 126.4692,
+    "cy": 38.88456384033205,
+    "res": 1
+   },
+   {
+    "name": "10",
+    "file": "f960e7a35a26809b3eab6750b768e8db.svg",
+    "fmt": "svg",
+    "cx": 201.97319999999993,
+    "cy": 48.30000305175781,
+    "res": 1
+   },
+   {
+    "name": "11",
+    "file": "34ba956e20972708c70c8273d3a580bd.svg",
+    "fmt": "svg",
+    "cx": 167.7446662353515,
+    "cy": 99.28776384033202,
+    "res": 1
+   },
+   {
+    "name": "12",
+    "file": "1bfb57a26ed73d536a537d110d1bce11.svg",
+    "fmt": "svg",
+    "cx": 160.4499969482422,
+    "cy": 89.56542917618908,
+    "res": 1
+   },
+   {
+    "name": "costume1",
+    "file": "be5cbd194b45e50e4d70da1d8e77aac0.svg",
+    "fmt": "svg",
+    "cx": 70.37121280420331,
+    "cy": 46.93390533411613,
+    "res": 1
+   }
+  ],
+  "sounds": [
+   {
+    "name": "Rip",
+    "file": "6703e61241d2f3329ade9eee8446f10c.wav",
+    "fmt": "wav",
+    "rate": 48000,
+    "sampleCount": 26542
+   }
+  ]
+ },
+ "封面": {
+  "costumes": [
+   {
+    "name": "costume1",
+    "file": "a77c92561ac2fde555214951862e066f.svg",
+    "fmt": "svg",
+    "cx": 240,
+    "cy": 181.5,
+    "res": 1
+   },
+   {
+    "name": "costume2",
+    "file": "53676d74aee24ccaf420b24b0aee5950.svg",
+    "fmt": "svg",
+    "cx": 122.63948283457012,
+    "cy": 107.37886855484952,
+    "res": 1
+   },
+   {
+    "name": "costume3",
+    "file": "b5d948b50d2b45a2ed4d28be0f910f40.svg",
+    "fmt": "svg",
+    "cx": 205.46069953110788,
+    "cy": 33.11430999999999,
+    "res": 1
+   }
+  ],
+  "sounds": [
+   {
+    "name": "High Whoosh",
+    "file": "6a10c380af8c400f8f6eea84eb28bd12.wav",
+    "fmt": "wav",
+    "rate": 22050,
+    "sampleCount": 7113
+   },
+   {
+    "name": "High Whoosh2",
+    "file": "d974ed52a4503d96a49761d82e4d5a65.wav",
+    "fmt": "wav",
+    "rate": 48000,
+    "sampleCount": 12288
+   }
+  ]
+ }
+}

@@ -48,7 +48,7 @@
     });
   }
 
-  // ---------------- 第 3 課：平滑移動 vs 滑行
+  // ---------------- 第 3 課（挑戰關）：平滑移動 vs 滑行，只顯示效果、不顯示算法
   function demoSmooth(root) {
     const box = $('.stagebox', root), a = $('[data-k=a]', root), g = $('[data-k=g]', root), out = $('[data-k=out]', root);
     const W = () => box.clientWidth, H = () => box.clientHeight;
@@ -61,9 +61,9 @@
     });
     loop(() => {
       if (moving) {
-        if (Math.abs(tx - ax) < 1 && Math.abs(ty - ay) < 1) { ax = tx; ay = ty; } else { ax += (tx - ax) / 4; ay += (ty - ay) / 4; steps++; }
+        if (Math.abs(tx - ax) < 1 && Math.abs(ty - ay) < 1) { ax = tx; ay = ty; moving = gt < 1; } else { ax += (tx - ax) / 4; ay += (ty - ay) / 4; steps++; }
         gt = Math.min(1, gt + 1 / 30); gx = sx + (tx - sx) * gt; gy = sy + (ty - sy) * gt;
-        out.textContent = `目標 (${tx}, ${ty})　平滑：每格走剩下的 1/4，第 ${steps} 格　滑行：1 秒等速`;
+        out.textContent = `目標 (${tx}, ${ty})　紫色「平」＝平滑移動；灰色「滑」＝內建滑行 1 秒`;
       }
       place(a, ax, ay); place(g, gx, gy);
     });
@@ -89,65 +89,12 @@
     draw();
   }
 
-  // ---------------- 第 5 課：Q彈（拉力、衝勁可調，畫出尺寸曲線）
-  function demoQ(root) {
-    const el = $('[data-k=box]', root), pull = $('[data-k=pull]', root), keep = $('[data-k=keep]', root);
-    const pv = $('[data-k=pv]', root), kv = $('[data-k=kv]', root), out = $('[data-k=out]', root), cv = $('canvas', root);
-    let size = 100, q = 0, run = false, frames = 0;
-    function simulate() {                 // 先算一遍整條曲線（最多 150 格）
-      let s = 50, v = 0, h = [s];
-      for (let i = 0; i < 150; i++) { v = (100 - s) / +pull.value + v * +keep.value; s += v; h.push(s);
-        if (Math.round(s) === 100 && Math.round(v) === 0) break; }
-      return h;
-    }
-    function plot() {
-      const h = simulate(), g = cv.getContext('2d'), W = cv.width = cv.clientWidth * devicePixelRatio, H = cv.height = 150 * devicePixelRatio;
-      g.clearRect(0, 0, W, H);
-      const X = i => 10 + i * (W - 20) / 150, Y = s => H - 10 - (s - 30) / 130 * (H - 20);
-      g.strokeStyle = '#E4D9F7'; g.lineWidth = devicePixelRatio; g.beginPath(); g.moveTo(0, Y(100)); g.lineTo(W, Y(100)); g.stroke();
-      g.fillStyle = '#7A6F8C'; g.font = `${12 * devicePixelRatio}px sans-serif`; g.fillText('100%', 4, Y(100) - 4);
-      g.strokeStyle = '#8A5CF6'; g.lineWidth = 3 * devicePixelRatio; g.beginPath();
-      h.forEach((s, i) => i ? g.lineTo(X(i), Y(s)) : g.moveTo(X(i), Y(s))); g.stroke();
-      const mx = Math.max(...h);
-      const done = h.length <= 150;
-      out.textContent = done ? `最大 ${r1(mx)}%，第 ${h.length - 1} 格停在 100%（約 ${r1((h.length - 1) / 30)} 秒）` : `150 格（5 秒）還停不下來！衝勁太大了`;
-    }
-    pull.oninput = keep.oninput = () => { pv.textContent = pull.value; kv.textContent = keep.value; plot(); };
-    $('[data-k=play]', root).onclick = () => { size = 50; q = 0; frames = 0; run = true; };
-    loop(() => {
-      if (run) {
-        q = (100 - size) / +pull.value + q * +keep.value; size += q; frames++;
-        if ((Math.round(size) === 100 && Math.round(q) === 0) || frames > 300) { size = 100; run = false; }
-      }
-      el.style.transform = `translate(-50%,-50%) scale(${Math.max(0, size) / 100})`;
-    });
-    window.addEventListener('resize', plot); plot();
-  }
+  // 第 5、8 課是挑戰關（2026-11-30）：小實驗改成嵌入真的 Scratch 播放器（挑戰/），這裡不放任何作法
 
-  // ---------------- 第 8 課：停止後的封面（計時器 vs 追計時器）
-  function demoCover(root) {
-    const t = $('[data-k=t]', root), c = $('[data-k=c]', root), cond = $('[data-k=cond]', root), cover = $('[data-k=cover]', root);
-    let timer = 0, chase = 0, running = false, prev = true, ghost = 100, showing = true;
-    $('[data-k=go]', root).onclick = () => { running = true; showing = false; ghost = 100; };
-    $('[data-k=stop]', root).onclick = () => { running = false; };
-    loop(() => {
-      timer += 1 / 30;
-      if (running) chase = timer;           // 綠旗那段：重複無限次 追計時器 設為 計時器（同一格裡比帽子先做）
-      const now = timer > chase;            // 帽子積木每一格都檢查（停止後也會檢查）
-      if (now && !prev) { showing = true; ghost = 100; }   // 從「不成立」變「成立」的那一格啟動
-      prev = now;
-      if (showing && ghost > 0) ghost -= 10;
-      t.textContent = timer.toFixed(2); c.textContent = chase.toFixed(2);
-      cond.textContent = running ? '不成立（每一格都被追上）' : (timer > chase ? '成立 → 封面出現！' : '不成立');
-      cond.style.color = running ? 'var(--ink2)' : 'var(--ok)';
-      cover.style.opacity = showing ? (100 - ghost) / 100 : 0;
-    });
-  }
-
-  const MAP = { click: demoClick, hover: demoHover, smooth: demoSmooth, card: demoCard, q: demoQ, cover: demoCover };
+  const MAP = { click: demoClick, hover: demoHover, smooth: demoSmooth, card: demoCard };
   document.querySelectorAll('[data-demo]').forEach(el => { try { MAP[el.dataset.demo](el); } catch (e) { console.error(e); } });
 
-  // ---------------- 拼圖零件（第 1～5、7 課）
+  // ---------------- 拼圖零件（只有第 7 課；混了用不到的干擾零件）
   if (window.PIECES && window.BLK) {
     document.querySelectorAll('[data-pieces]').forEach(el => {
       const list = PIECES[el.dataset.pieces] || [];
@@ -156,7 +103,8 @@
         const wrap = document.createElement('div'); wrap.className = 'pieces';
         const head = document.createElement('div'); BLK.render(head, [p.head]); wrap.appendChild(head);
         const note = document.createElement('div'); note.className = 'note';
-        note.textContent = `↓ 下面 ${p.count} 塊零件順序被打亂了，C 型積木裡面是空的。想想看要怎麼排、哪些要放進 C 型積木裡：`;
+        note.textContent = p.extra ? `↓ 下面 ${p.count + p.extra} 塊零件順序被打亂了，其中有 ${p.extra} 塊是用不到的！C 型積木裡面是空的。想想看每一塊在做什麼、哪些該留下：`
+          : `↓ 下面 ${p.count} 塊零件順序被打亂了，C 型積木裡面是空的。想想看要怎麼排、哪些要放進 C 型積木裡：`;
         wrap.appendChild(note);
         p.pieces.forEach(b => { const d = document.createElement('div'); BLK.render(d, [b]); wrap.appendChild(d); });
         el.appendChild(wrap);

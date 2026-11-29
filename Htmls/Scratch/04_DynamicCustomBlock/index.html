@@ -13,13 +13,13 @@
   <b>基本（不用分身）</b>
   <a href="#l1" data-l="l1"><span class="n">1</span>點一下才算</a>
   <a href="#l2" data-l="l2"><span class="n">2</span>按鈕動態</a>
-  <a href="#l3" data-l="l3"><span class="n">3</span>平滑移動</a>
+  <a href="#l3" data-l="l3"><span class="n">3</span>平滑移動 🏆</a>
   <a href="#l4" data-l="l4"><span class="n">4</span>故事卡</a>
-  <a href="#l5" data-l="l5"><span class="n">5</span>Q彈出現</a>
+  <a href="#l5" data-l="l5"><span class="n">5</span>Q彈出現 🏆</a>
   <a href="#l6" data-l="l6"><span class="n">6</span>選單與廣播</a>
   <b>進階</b>
   <a href="#l7" data-l="l7" class="adv"><span class="n">7</span>分身選單</a>
-  <a href="#l8" data-l="l8" class="adv"><span class="n">8</span>停止後的封面</a>
+  <a href="#l8" data-l="l8" class="adv"><span class="n">8</span>停止後的封面 🏆</a>
   <b>綜合</b>
   <a href="#ch" data-l="ch"><span class="n">★</span>素材挑戰</a>
 </nav>
@@ -31,6 +31,8 @@
   這些讓作品「看起來很厲害」的小動態，其實都是幾塊積木組成的。這裡把它們拆成 8 個<b>自訂積木</b>，一課學一個。</p>
   <div class="credit">💜 <b>創意與美術來自李子同學</b>：她把自己的練習專案分享出來，希望幫助大家練習。
   她的心願是——<b>「希望是靠你們自己去理解，不要照抄」</b>。所以每一課的積木都是空的，要你自己完成！</div>
+  <div class="credit chal-note">🏆 <b>第 3、5、8 課是「挑戰關」</b>：這三招是作者自己鑽研出來、最得意的技巧。
+  挑戰關<b>只讓你看效果</b>（程式直接在網頁上跑），不給作法。仔細觀察「怎麼會有這種效果」，再自己做出來！</div>
 </section>
 
 <section class="card">
@@ -45,7 +47,8 @@
       <li>按每一課的 <span class="file">⬇ 第N課_…_練習.sb3</span> 下載，再用 Scratch 打開（「檔案 → 從你的電腦挑選」）</li>
       <li>找到<b>粉紅色的「定義」積木</b>，旁邊的黃色註解寫了任務</li>
       <li>把積木拼進定義裡，按綠旗測試</li>
-      <li>卡住了再打開「提示」和「積木零件」</li>
+      <li>卡住了再<b>一個一個</b>打開提示：先看「觀察」，還不行再看下一個</li>
+      <li>全部看完還是卡住？帶著你的程式去找老師，說說你試了什麼、哪裡和你想的不一樣</li>
     </ol></div>
     <div class="box"><h3>什麼是自訂積木？</h3>
       <p style="margin:0">在「<b>函式積木</b>」（粉紅色）按「建立一個積木」，取名字、加參數，就多了一塊自己的積木。
@@ -73,12 +76,13 @@
       <p style="margin:.4em 0 0">右邊「錯誤示範」是故意寫錯的，比較看看兩者差在哪。</p>
     </div>
   </div>
+  <details><summary>🔍 觀察：一次「點擊」其實分成哪幾個動作？</summary>慢慢點一下滑鼠，說出你的手指做了什麼：先……再……最後……。錯誤寫法只看了其中一個動作。</details>
   <details><summary>💡 提示 1：要用幾塊積木？</summary>只要 <b>3 塊「等待直到」</b>（控制類），條件從「感測」和「運算」拿。</details>
   <details><summary>💡 提示 2：三個「等待直到」分別在等什麼？</summary><ol>
     <li>先等滑鼠<b>放開</b>——剛才按著的那一下不算（例如從選單點進來時手還沒放開）</li>
     <li>等「<b>碰到鼠標</b>」<b>而且</b>「<b>滑鼠鍵被按下</b>」</li>
     <li>再等滑鼠<b>放開</b>——放開才算點完，按住不放也只算一次</li></ol></details>
-  <details><summary>🧩 積木零件（順序打亂）</summary><div data-pieces="1"></div></details>
+  <p class="ask">🙋 提示都看完還是卡住？帶著你的程式找老師，說說你試了什麼。</p>
   <div class="why"><b>為什麼不用「當角色被點擊」？</b> 它很好用，但只能當「帽子」。「等我被點一下」可以放在程式<b>中間</b>：
   例如「說明 → 等我被點一下 → 開始遊戲」，或放在重複無限次裡一直等下一次點擊。</div>
   <div class="chk" style="margin-top:12px"><label><input type="checkbox" id="k1a"> 我的「正確寫法」點一下只 +1，按住不放也只 +1</label>
@@ -103,12 +107,13 @@
       <p style="margin:.4em 0 0">把小實驗的「1/5」拉到 1 和 20 試試看，哪個最舒服？</p>
     </div>
   </div>
+  <details><summary>🔍 觀察：按鈕每一格長大的量都一樣嗎？</summary>把小實驗的數字拉到 20，滑鼠移上去盯著看：剛開始和快到的時候，哪個時候長得比較快？</details>
   <details><summary>💡 提示 1：整體架構</summary>一塊「<b>如果 … 那麼 … 否則</b>」：條件是「碰到鼠標？」。
   兩邊各兩塊：一塊改尺寸、一塊設亮度。</details>
   <details><summary>💡 提示 2：「慢慢靠近」的公式</summary>
     <p style="margin:0"><b>尺寸改變 ((目標 − 尺寸) ÷ 5)</b>。離目標越遠走越多、越近走越少，所以會「柔柔地停下來」。</p>
     <p style="margin:.3em 0 0">碰到時目標＝<b>平常大小 × 1.1</b>（亮度 10）；沒碰到時目標＝<b>平常大小</b>（亮度 0）。</p></details>
-  <details><summary>🧩 積木零件（順序打亂）</summary><div data-pieces="2"></div></details>
+  <p class="ask">🙋 提示都看完還是卡住？帶著你的程式找老師，說說你試了什麼。</p>
   <div class="why"><b>為什麼要有「平常大小」參數？</b> 不同按鈕本來就不一樣大。左下角小箭頭平常 50%，滑過去變 55%；
   選單按鈕平常 100%，滑過去變 110%。同一塊積木就能用在所有按鈕上。</div>
   <div class="chk" style="margin-top:12px"><label><input type="checkbox" id="k2a"> 滑鼠移上去會慢慢變大變亮、移開會慢慢變回來</label>
@@ -117,28 +122,33 @@
 
 <!-- ================================================================ 第 3 課 -->
 <section class="card lesson" id="l3">
-  <header><span class="no">3</span><h2>平滑移動：「平滑移到 x: ( ) y: ( )」</h2><span class="tag">動作・運算</span></header>
-  <p class="lead">內建的「滑行 1 秒」是<b>等速</b>的，看起來有點機械。這招<b>一開始快、越靠近越慢</b>，像真的東西停下來。</p>
+  <header><span class="no">3</span><h2>平滑移動：「平滑移到 x: ( ) y: ( )」</h2><span class="tag chal">🏆 挑戰關</span><span class="tag">動作・運算</span></header>
+  <p class="lead">內建的「滑行 1 秒」是<b>等速</b>的，看起來有點機械。這招<b>一開始快、越靠近越慢</b>，像真的東西停下來。這是作者自己研究出來的技巧！</p>
+  <div class="chalbox"><h4>🎬 看效果：這是真的 Scratch 程式在跑（點一下舞台，再按<kbd>空白鍵</kbd>）</h4>
+    <div class="playerwrap"><iframe class="player" src="挑戰/第3課/index.html" title="挑戰關：平滑移動的效果" loading="lazy"></iframe></div>
+    <p class="mini">只看得到效果、看不到積木。<a href="挑戰/第3課/index.html" target="_blank" rel="noopener">在新分頁開啟 ↗</a></p></div>
   <div class="grid2">
-    <div class="demo" data-demo="smooth"><h4>🧪 小實驗：在舞台上點任何地方</h4>
+    <div class="demo" data-demo="smooth"><h4>🧪 比一比：在舞台上點任何地方</h4>
       <div class="stagebox">
         <div class="pill" data-k="g" style="width:46px;height:46px;transform:translate(-50%,-50%);background:#EEE;border-color:#AAA;color:#777">滑</div>
         <div class="pill" data-k="a" style="width:46px;height:46px;transform:translate(-50%,-50%)">平</div>
       </div>
       <div class="readout" data-k="out" style="margin-top:6px">紫色「平」＝平滑移動；灰色「滑」＝內建滑行 1 秒</div>
     </div>
-    <div class="box"><h3>🎯 任務</h3>
-      <p style="margin:0">打開 <a class="file dl" href="練習/第3課_平滑移動_練習.sb3" download>⬇ 第3課_平滑移動_練習.sb3</a>，完成 <b>平滑移到 x: (目標x) y: (目標y)</b>。</p>
-      <p style="margin:.4em 0 0">按<kbd>空白鍵</kbd>，題目卡會輪流移到 3 個位置。移動中再按一次，它會從半路改去新位置。</p>
+    <div class="box"><h3>🎯 挑戰</h3>
+      <p style="margin:0">打開 <a class="file dl" href="練習/第3課_平滑移動_練習.sb3" download>⬇ 第3課_平滑移動_練習.sb3</a>，做出 <b>平滑移到 x: (目標x) y: (目標y)</b>：
+      一出發很快、越接近越慢，最後<b>剛好停在目標上</b>。</p>
+      <p style="margin:.4em 0 0">按<kbd>空白鍵</kbd>，題目卡會輪流移到 3 個位置。移動中再按一次，它要能從半路改去新位置。</p>
+      <p style="margin:.4em 0 0">這一關<b>沒有積木零件</b>，只有觀察提示。自己想通的，才會變成你的！</p>
     </div>
   </div>
-  <details><summary>💡 提示 1：用哪種重複？</summary>「<b>重複直到</b>」：一直走，直到「x 差不到 1」<b>而且</b>「y 差不到 1」。最後再「<b>定位到</b> 目標x 目標y」把最後一點點補齊。</details>
-  <details><summary>💡 提示 2：「差不到 1」怎麼寫？</summary><b>絕對值 (目標x − x座標) &lt; 1</b>。「絕對值」在運算類的「(  ) 數值」下拉選單裡，它把負數變正數，不管目標在左邊還右邊都能用。</details>
-  <details><summary>💡 提示 3：每一格走多少？</summary><b>x 改變 ((目標x − x座標) ÷ 4)</b>，y 也一樣。和第 2 課是同一個道理！</details>
-  <details><summary>🧩 積木零件（順序打亂）</summary><div data-pieces="3"></div></details>
-  <div class="warn">⚠ <b>目標不要放在舞台外面。</b> Scratch 不讓角色整個跑出舞台，角色到不了目標，「重複直到」就永遠停不下來。</div>
+  <details><summary>🔍 觀察 1：它每一格走的距離一樣嗎？</summary>盯著上面的效果看：剛出發時一格走多遠？快到的時候呢？再和灰色的「滑行」比一比。</details>
+  <details><summary>🔍 觀察 2：前面哪一課也有「越接近越慢」的感覺？</summary>回去玩第 2 課的按鈕。按鈕變大的方式，和這裡的移動，是不是有點像？</details>
+  <details><summary>🔍 觀察 3：它怎麼知道「到了」，該停下來了？</summary>想想看：目標在左邊、在右邊、在上面、在下面，你的「到了沒」判斷都要能用。真的會「剛好」走到目標上嗎？</details>
+  <p class="ask">🙋 觀察都看完還是卡住？帶著你的程式找老師，說說你試了什麼、哪裡和你想的不一樣。</p>
+  <div class="warn">⚠ <b>目標不要放在舞台外面。</b> Scratch 不讓角色整個跑出舞台。如果你的程式是「到了才停」，角色到不了目標，就會一直停不下來。</div>
   <div class="chk" style="margin-top:12px"><label><input type="checkbox" id="k3a"> 按空白鍵，題目卡會先快後慢地停在 3 個位置</label>
-  <label><input type="checkbox" id="k3b"> 我知道為什麼要用「絕對值」和「&lt; 1」，而不是「= 目標」</label></div>
+  <label><input type="checkbox" id="k3b"> 我能用自己的話說出：我的角色怎麼知道「到了」</label></div>
 </section>
 
 <!-- ================================================================ 第 4 課 -->
@@ -152,16 +162,19 @@
     </div>
     <div class="box"><h3>🎯 任務</h3>
       <p style="margin:0">打開 <a class="file dl" href="練習/第4課_故事卡_練習.sb3" download>⬇ 第4課_故事卡_練習.sb3</a>，完成 <b>故事卡 (第幾張)</b>，分成 3 段：</p>
-      <ol><li><b>滑進來</b>：從 y=150 出發，每格走剩下的 1/8，同時幻影 −4</li>
+      <ol><li><b>滑進來</b>：從 y=150 出發往下走到 y=0，<b>同時</b>慢慢出現（幻影變小）</li>
       <li><b>停住</b>：幻影 0、y 設為 0，等 1.5 秒</li>
-      <li><b>滑出去</b>：往 y=−150 走，每格走剩下的 1/8，同時幻影 +3；最後隱藏、幻影設回 0</li></ol>
+      <li><b>滑出去</b>：往 y=−150 走，<b>同時</b>慢慢消失；最後隱藏、幻影設回 0</li></ol>
+      <p style="margin:.3em 0 0">⭐ 加分：做出第 3 課挑戰關以後，把「滑進來」改成越接近越慢，會更有質感。</p>
     </div>
   </div>
+  <details><summary>🔍 觀察：一張卡片經過了哪幾個階段？</summary>按「播放」，看下面的 y 和幻影數字。卡片在哪些時候<b>同時</b>做兩件事？哪一段停著不動？</details>
   <details><summary>💡 提示 1：換造型為什麼要「字串組合」？</summary>
     參數「第幾張」是<b>數字</b>。「造型換成 (數字)」會被當成「<b>第幾個造型</b>」，不是「名稱叫 1 的造型」。
     用「字串組合 (第幾張) ( )」（後面留空白）把它變成<b>文字</b>，才會照名稱找。這次造型剛好照順序排所以看不出差別，但造型一調換就會出錯！</details>
-  <details><summary>💡 提示 2：兩個「重複直到」的條件</summary>滑進來：<b>絕對值 (y座標) &lt; 1</b>。滑出去：<b>y座標 &lt; −149</b>（往 −150 靠近，差不到 1 就停）。</details>
-  <details><summary>🧩 積木零件（順序打亂）</summary><div data-pieces="4"></div></details>
+  <details><summary>💡 提示 2：怎麼「一邊移動、一邊出現」？</summary>把兩件事放進<b>同一個</b>「重複 N 次」裡：每一次 y 改變一點、幻影也改變一點。
+  算算看：從 150 走到 0，重複 25 次，每次要走多少？幻影從 100 變到 0，每次要改變多少？</details>
+  <p class="ask">🙋 提示都看完還是卡住？帶著你的程式找老師，說說你試了什麼。</p>
   <div class="why"><b>為什麼最後要把幻影設回 0？</b>「隱藏」和「幻影」是兩回事。不還原的話，下次「顯示」會是透明的，看起來像程式壞掉。</div>
   <div class="chk" style="margin-top:12px"><label><input type="checkbox" id="k4a"> 三張故事卡依序滑進來、停住、滑出去</label>
   <label><input type="checkbox" id="k4b"> 我知道「造型換成 (數字)」和「造型換成 (文字)」的差別</label></div>
@@ -169,32 +182,27 @@
 
 <!-- ================================================================ 第 5 課 -->
 <section class="card lesson" id="l5">
-  <header><span class="no">5</span><h2>Q彈出現：「Q彈出現」＋「搖擺」</h2><span class="tag">外觀・變數</span><span class="tag">加分技巧</span></header>
+  <header><span class="no">5</span><h2>Q彈出現：「Q彈出現」＋「搖擺」</h2><span class="tag chal">🏆 挑戰關</span><span class="tag">外觀・變數</span></header>
   <p class="lead">標題從小變大，<b>衝過頭再彈回來</b>，像果凍一樣 Q 彈。這是原作者最得意的「機密」技巧！</p>
-  <div class="grid2">
-    <div class="demo" data-demo="q"><h4>🧪 小實驗：調整「拉力」和「衝勁」，看曲線怎麼變</h4>
-      <div class="stagebox" style="aspect-ratio:auto;height:140px"><div class="pill" data-k="box" style="left:50%;top:50%;width:150px;height:62px;font-size:1.2rem">進全國賽</div></div>
-      <div class="slider">拉力：(100 − 尺寸) ÷<input type="range" data-k="pull" min="2" max="12" step="1" value="5"><output data-k="pv">5</output></div>
-      <div class="slider">衝勁留下：Q彈 ×<input type="range" data-k="keep" min="0" max="0.98" step="0.02" value="0.8"><output data-k="kv">0.8</output></div>
-      <canvas class="plot" aria-label="尺寸隨時間變化的曲線"></canvas>
-      <div class="btnrow"><button class="btn" data-k="play">▶ 彈一次</button><span class="readout" data-k="out"></span></div>
-    </div>
-    <div class="box"><h3>🎯 任務</h3>
-      <p style="margin:0">打開 <a class="file dl" href="練習/第5課_Q彈出現_練習.sb3" download>⬇ 第5課_Q彈出現_練習.sb3</a>，完成 <b>Q彈出現</b>。加分：完成 <b>搖擺</b>。</p>
-      <p style="margin:.4em 0 0">變數 <b>Q彈</b> 是「這一格要長大多少」，也就是<b>速度</b>。每一格：</p>
-      <p style="margin:.3em 0;text-align:center"><b>Q彈 = (100 − 尺寸) ÷ 5 ＋ Q彈 × 0.8</b><br>尺寸改變 Q彈</p>
-      <ul><li><b>(100 − 尺寸) ÷ 5</b>：把尺寸拉回 100 的「拉力」</li><li><b>Q彈 × 0.8</b>：上一格的「衝勁」留下 8 成</li></ul>
-      <p style="margin:.3em 0 0">衝勁讓它衝過 100，拉力再把它拉回來，來回幾次就停了。</p>
-    </div>
+  <div class="chalbox"><h4>🎬 看效果：這是真的 Scratch 程式在跑（點一下舞台，按<kbd>空白鍵</kbd>再看一次）</h4>
+    <div class="playerwrap"><iframe class="player" src="挑戰/第5課/index.html" title="挑戰關：Q彈出現的效果" loading="lazy"></iframe></div>
+    <p class="mini">只看得到效果、看不到積木。<a href="挑戰/第5課/index.html" target="_blank" rel="noopener">在新分頁開啟 ↗</a>
+    看不清楚？按「全螢幕」看大一點。</p></div>
+  <div class="box" style="margin-top:12px"><h3>🎯 挑戰</h3>
+    <p style="margin:0">打開 <a class="file dl" href="練習/第5課_Q彈出現_練習.sb3" download>⬇ 第5課_Q彈出現_練習.sb3</a>，做出 <b>Q彈出現</b>：
+    標題從小變大、慢慢出現，<b>衝過頭再彈回來</b>，最後停在 100%。加分：做出 <b>搖擺</b>。</p>
+    <p style="margin:.4em 0 0">這一關<b>沒有積木零件</b>，也不給公式，只有觀察提示。需要變數就自己建立。</p>
   </div>
-  <details><summary>💡 提示 1：開始前要準備什麼？</summary>尺寸設為 50、幻影 100、顯示、<b>Q彈 設為 0</b>（不歸零的話，會帶著上一次的衝勁）。</details>
-  <details><summary>💡 提示 2：什麼時候停？</summary>重複直到 <b>四捨五入(尺寸) = 100 而且 四捨五入(Q彈) = 0</b>。只看尺寸不夠：衝過頭時也會經過 100！停下來後把尺寸設成 100、幻影設成 0。</details>
-  <details><summary>💡 提示 3：搖擺</summary>面朝 <b>((sin 數值 (計時器 × 100)) × 10) + 90</b> 度。sin 會在 −1～1 之間來回，乘 10＝左右擺 10 度。角色的旋轉方式要是「可旋轉」。</details>
-  <details><summary>🧩 積木零件（順序打亂）</summary><div data-pieces="5"></div></details>
-  <div class="warn">⚠ 建立變數「Q彈」時要選 <b>「僅適用當前角色」</b>。如果好幾個角色（或分身）共用同一個 Q彈，會互相干擾。<br>
-  ⚠ 小實驗把「衝勁」拉到 0.98 試試：衝勁太大，彈很久都停不下來。</div>
+  <details><summary>🔍 觀察 1：它是一路變大、到了就停嗎？</summary>數數看它衝過頭幾次？每一次衝過頭，比上一次多還是少？</details>
+  <details><summary>🔍 觀察 2：想像一顆綁在橡皮筋上的球</summary>把球拉開再放手：是什麼把它拉回來？它為什麼不會剛好停在中間，而是衝過頭？
+  在 Scratch 裡，如果要記住「上一格的我動得多快」，要用什麼？</details>
+  <details><summary>🔍 觀察 3：什麼時候才算「真的停了」？</summary>只看「大小剛好 100%」夠不夠？想想看：它衝過頭、彈回來的途中，是不是也會經過 100%？</details>
+  <details><summary>🔍 加分・搖擺：它是一直往同一邊轉，還是來回擺？</summary>翻翻「運算」類，有沒有哪個積木的答案會在兩個數字之間<b>來回</b>，一直重複？</details>
+  <p class="ask">🙋 觀察都看完還是卡住？帶著你的程式找老師，說說你試了什麼、哪裡和你想的不一樣。</p>
+  <div class="warn">⚠ 如果你用到變數，建立時要選 <b>「僅適用當前角色」</b>。好幾個角色（或分身）共用同一個變數，會互相干擾。<br>
+  ⚠ 旋轉方式要是「可旋轉」，角色才轉得動。</div>
   <div class="chk" style="margin-top:12px"><label><input type="checkbox" id="k5a"> 標題會衝過頭再彈回 100%，最後停住</label>
-  <label><input type="checkbox" id="k5b"> 我能說出「拉力」和「衝勁」各是哪一部分</label>
+  <label><input type="checkbox" id="k5b"> 我能用自己的話說出：它為什麼會衝過頭、又為什麼會停下來</label>
   <label><input type="checkbox" id="k5c"> （加分）標題會一直左右搖擺</label></div>
 </section>
 
@@ -247,7 +255,8 @@
     </div>
     <div class="box"><h3>🎯 任務</h3>
       <p style="margin:0">打開 <a class="file dl" href="練習/第7課_進階_分身選單_練習.sb3" download>⬇ 第7課_進階_分身選單_練習.sb3</a>。舞台、遊戲2、回選單已經寫好；
-      你要完成<b>選單</b>和<b>遊戲1</b>兩個角色（任務寫在它們的註解裡）。第 1～3 課的積木已經放好可以直接用。</p>
+      你要完成<b>選單</b>和<b>遊戲1</b>兩個角色（任務寫在它們的註解裡）。第 1、2 課的積木已經放好可以直接用。</p>
+      <p style="margin:.4em 0 0">「平滑移到」先用內建的<b>滑行</b>暫代（等速）。做出第 3 課挑戰關以後，把你的積木換進來，按鈕升上來會更好看。</p>
       <p style="margin:.4em 0 0">遊戲1 是是非題：○ 和 ✕ 也是分身；答對時用分身撒 20 個彩帶，彩帶受「重力」往下掉（速度y 每格 −1）。</p>
     </div>
   </div>
@@ -255,7 +264,9 @@
   用一個「僅適用當前角色」的變數 <b>是分身</b>：本體是 0、分身一出生就設成 1，只有 是分身＝0 才建立分身。</div>
   <div class="warn">⚠ <b>「撒彩帶」要勾「執行時不重新整理畫面」</b>（建立自訂積木時的選項）。不勾的話「重複 20 次 建立分身」每一格只建 1 個，
   本體會以彩帶造型（一個小點）停留快 1 秒，看起來像圖不見了。</div>
-  <details><summary>🧩 「撒彩帶」積木零件（順序打亂）</summary><div data-pieces="7"></div></details>
+  <details><summary>🔍 觀察：彩帶是「一個角色」還是「很多個」？</summary>答對時數數看有幾條彩帶。它們是同一個角色畫出來的嗎？撒完以後，本體要變回什麼造型？</details>
+  <details><summary>🧩 「撒彩帶」積木零件（順序打亂，<b>混了用不到的積木</b>）</summary><div data-pieces="7"></div></details>
+  <p class="ask">🙋 還是卡住？帶著你的程式找老師，說說你試了什麼。</p>
   <div class="chk" style="margin-top:12px"><label><input type="checkbox" id="k7a"> 1 個角色做出 4 顆按鈕，從下面平滑升到位置</label>
   <label><input type="checkbox" id="k7b"> 選單來回好幾次，按鈕還是 4 顆（沒有越生越多）</label>
   <label><input type="checkbox" id="k7c"> 答對會撒彩帶，彩帶掉出畫面會自己刪掉</label></div>
@@ -263,27 +274,22 @@
 
 <!-- ================================================================ 第 8 課 -->
 <section class="card lesson adv" id="l8">
-  <header><span class="no">8</span><h2>進階：按停止後自動出現封面</h2><span class="tag adv">進階・黑科技</span></header>
-  <p class="lead">按下紅色的<b>停止</b>鈕，作品畫面會自己淡入一張封面。別人看到你的作品時，第一眼就是漂亮的封面！</p>
-  <div class="grid2">
-    <div class="demo" data-demo="cover"><h4>🧪 小實驗：按綠旗，再按停止</h4>
-      <div class="stagebox" style="aspect-ratio:auto;height:150px;display:grid;place-items:center">
-        <div class="readout" style="font-size:1.05rem;text-align:center">計時器 <span data-k="t">0</span><br>追計時器 <span data-k="c">0</span><br>計時器 &gt; 追計時器？<span data-k="cond"></span></div>
-        <div data-k="cover" style="position:absolute;inset:0;display:grid;place-items:center;background:#F3EDFF;font-size:1.6rem;font-weight:900;color:#8A5CF6;opacity:1;pointer-events:none">⭐ 封面 ⭐</div>
-      </div>
-      <div class="btnrow"><button class="btn" data-k="go" style="background:#4CBF56;box-shadow:0 3px 0 #2E8B3A">⚑ 綠旗</button><button class="btn" data-k="stop" style="background:#E0557A;box-shadow:0 3px 0 #A3204A">⬣ 停止</button></div>
-    </div>
-    <div class="box"><h3>🎯 任務</h3>
-      <p style="margin:0">打開 <a class="file dl" href="練習/第8課_進階_停止後的封面_練習.sb3" download>⬇ 第8課_進階_停止後的封面_練習.sb3</a>，幫「封面」角色寫兩段程式：</p>
-      <ol><li>綠旗：隱藏，<b>重複無限次</b>：追計時器 設為 (計時器)</li>
-      <li>事件類的「<b>當 [計時器] &gt; ( )</b>」放進「追計時器」：封面淡入；再用分身讓兩行字滑進來</li></ol>
-      <p style="margin:.3em 0 0">先自己想想看：程式在跑時，第 2 段為什麼不會啟動？</p>
-    </div>
+  <header><span class="no">8</span><h2>進階：按停止後自動出現封面</h2><span class="tag chal">🏆 挑戰關</span><span class="tag adv">進階・黑科技</span></header>
+  <p class="lead">按下紅色的<b>停止</b>鈕，作品畫面會自己淡入一張封面。別人看到你的作品時，第一眼就是漂亮的封面！
+  照理說按了停止，程式應該全部停下來才對……這是作者的「黑科技」。</p>
+  <div class="chalbox"><h4>🎬 看效果：按「▶ 開始」，等標題彈出來，再按「■ 停止」</h4>
+    <div class="playerwrap"><iframe class="player" src="挑戰/第8課/index.html" title="挑戰關：停止後的封面的效果" loading="lazy"></iframe></div>
+    <p class="mini">只看得到效果、看不到積木。<a href="挑戰/第8課/index.html" target="_blank" rel="noopener">在新分頁開啟 ↗</a>
+    多試幾次：剛打開網頁時是什麼畫面？按開始以後呢？</p></div>
+  <div class="box" style="margin-top:12px"><h3>🎯 挑戰</h3>
+    <p style="margin:0">打開 <a class="file dl" href="練習/第8課_進階_停止後的封面_練習.sb3" download>⬇ 第8課_進階_停止後的封面_練習.sb3</a>，幫「封面」角色寫程式：
+    按綠旗時封面藏起來；<b>按下停止以後</b>，封面自己淡入，「小字」「大字」兩行再滑到正中間。造型都準備好了。</p>
+    <p style="margin:.4em 0 0">標題的「Q彈出現」「搖擺」是暫代版，做出第 5 課挑戰關以後可以換成你的。</p>
   </div>
-  <details><summary>💡 想不通再打開：為什麼停止了還會動？</summary>
-    <p style="margin:0">「當 … &gt; …」這種帽子積木，Scratch <b>每一格都會檢查</b>，就算按了停止也一樣。條件從「不成立」變成「成立」的那一刻，它就啟動。</p>
-    <p style="margin:.3em 0 0">程式在跑的時候，每一格都讓「追計時器」追上計時器，所以「計時器 &gt; 追計時器」一直不成立。
-    按下停止，負責「追」的迴圈停了，計時器卻還在走，很快就超過 → 帽子積木啟動 → 封面出現！</p></details>
+  <details><summary>🔍 觀察 1：不靠綠旗、不靠廣播，什麼積木會「自己」開始？</summary>翻翻「事件」類的黃色帽子積木，一個一個看：有哪些不用按綠旗、也不用收到廣播，就會自己啟動？</details>
+  <details><summary>🔍 觀察 2：按了停止，什麼東西沒有停？</summary>在 Scratch 裡把「偵測」類某個數值打勾，讓它顯示在舞台上，再按停止。盯著它看幾秒。</details>
+  <details><summary>🔍 觀察 3：平常怎麼讓封面「不出來」？</summary>封面只有按停止後才出現。那麼程式在跑的時候，你要<b>一直</b>做什麼事，讓它的條件不成立？按了停止，誰就不再做那件事了？</details>
+  <p class="ask">🙋 觀察都看完還是卡住？帶著你的程式找老師，說說你試了什麼、哪裡和你想的不一樣。</p>
   <div class="chk" style="margin-top:12px"><label><input type="checkbox" id="k8a"> 按停止後封面會淡入，兩行字滑到中間</label>
   <label><input type="checkbox" id="k8b"> 再按綠旗，封面會藏起來</label>
   <label><input type="checkbox" id="k8c"> 我能用自己的話說出它為什麼會動</label></div>

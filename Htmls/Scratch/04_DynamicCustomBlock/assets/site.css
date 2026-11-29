@@ -94,3 +94,14 @@ table.t{border-collapse:collapse;width:100%;font-size:.92rem;margin-top:8px}
 table.t th,table.t td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
 table.t th{background:var(--paper2);font-size:.85rem}
 footer{text-align:center;color:var(--ink2);font-size:.85rem;margin-top:30px}
+
+/* ---- 挑戰關（2026-11-30）：只看效果、不給作法 ---- */
+.credit.chal-note{margin-top:10px}
+.tag.chal{background:#FFE9A8;color:#7A5200}
+@media (prefers-color-scheme: dark){.tag.chal{background:#4A3A10;color:#FFE19A}}
+.chalbox{margin-top:12px;border:2px dashed var(--pu);border-radius:16px;padding:12px 14px;background:var(--paper2)}
+.chalbox h4{margin:0 0 8px;font-size:1rem;color:var(--pu-d)}
+.playerwrap{container-type:inline-size;max-width:680px;margin:0 auto}
+iframe.player{display:block;width:100%;height:calc(min(100cqw, 680px) * .75 + 160px);border:0;border-radius:12px;background:transparent}
+.chalbox .mini{margin:6px 0 0;font-size:.85rem;color:var(--ink2);text-align:center}
+.ask{margin:10px 0 0;font-size:.92rem;color:var(--ink2)}

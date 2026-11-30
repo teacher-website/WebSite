@@ -1,0 +1,47 @@
+/* 動畫字幕技巧 — 這份教材自己的樣式（字幕條、泡泡、時間軸）。舞台裡的大小都用 cqw（舞台寬 480 ＝ 100cqw） */
+.parts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:12px}
+.parts p{margin:.3em 0 0;font-size:.95rem}
+@media(max-width:860px){.parts{grid-template-columns:minmax(0,1fr)}}
+.bar-sample{background:#5E8F6E;border-radius:12px;padding:10px;margin-top:8px}
+.bar-sample img{display:block;width:100%;height:auto}
+.sel,.inp{font:inherit;width:100%;border:2px solid var(--line);border-radius:10px;padding:5px 8px;background:var(--paper);color:var(--ink)}
+textarea.inp{resize:vertical;line-height:1.6}
+.btn.sm{font-size:.82rem;padding:3px 10px}
+.mstage{container-type:inline-size}
+.sbar{position:absolute;left:.6cqw;width:98.8cqw;height:13.75cqw;display:flex;align-items:center;justify-content:center;
+  background:rgba(30,42,47,.86);border:.42cqw solid #f7e7b4;border-radius:2.5cqw;color:#fff;font-size:4.17cqw;line-height:1.2;
+  font-family:'Microsoft JhengHei',sans-serif;white-space:nowrap;overflow:hidden;padding:0 2cqw;box-sizing:border-box}
+.sbar.miss{background:rgba(179,38,30,.92);border-color:#FFD7D2}
+.sbar.stale{outline:.8cqw dashed #FFD54A;outline-offset:.4cqw}
+.mstage .sbar{top:80.8%}                       /* 字幕條在舞台 y = -111 ～ -177 */
+.barstage{aspect-ratio:480/130;background:#7FB58C url(img/bg_river.svg) center bottom/100% auto no-repeat}
+.barstage .sbar{top:46.9%}
+.bub{position:absolute;background:#fff;color:#575E75;border:.3cqw solid #C4C8D1;border-radius:3.3cqw;padding:1.6cqw 2.2cqw;
+  font-size:2.9cqw;line-height:1.35;max-width:35.4cqw;font-family:'Helvetica','Microsoft JhengHei',sans-serif;word-break:break-all}
+.bub::after{content:'';position:absolute;bottom:-2.4cqw;left:3cqw;border:1.2cqw solid transparent;border-top:1.6cqw solid #fff;border-bottom:0}
+.bub.flip::after{left:auto;right:3cqw}
+.bub.think{border-radius:5cqw}
+.bub.think::after{content:'○';border:0;color:#C4C8D1;font-size:2.2cqw;bottom:-3.4cqw}
+.demo mark{background:#FFE08A;color:#000;border-radius:3px;padding:0 1px}
+@media (prefers-color-scheme: dark){.demo mark{background:#B08A1C;color:#fff}}
+/* 時間軸 */
+.lanes{margin-top:10px;font-size:.85rem}
+.lane{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px;align-items:center;margin:4px 0}
+.lane .lb{font-weight:800;color:var(--ink2);text-align:right;line-height:1.25}
+.track{position:relative;height:30px;background:var(--paper2);border-radius:8px;overflow:hidden}
+.seg2{position:absolute;top:3px;bottom:3px;border-radius:6px;padding:0 6px;font-size:.78rem;line-height:24px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff}
+.seg2.cat{background:#2F7FD8}.seg2.frog{background:#2FA67A}.seg2.lost{background:repeating-linear-gradient(45deg,#E0557A,#E0557A 6px,#C93E63 6px,#C93E63 12px)}
+.seg2.seen{background:#1e2a2f;border:2px solid #f7e7b4}
+.track .cur{position:absolute;top:0;bottom:0;width:2px;background:#D93C5A}
+.ticks{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px}
+.ticks div{position:relative;height:16px;color:var(--ink2);font-size:.75rem}
+.ticks span{position:absolute;transform:translateX(-50%)}
+.res-ok{color:var(--ok);font-weight:800}.res-no{color:var(--no);font-weight:800}
+table.t td.bad{color:var(--no);font-weight:700}
+table.t td.ok{color:var(--ok);font-weight:700}
+table.t .pv{width:180px;max-width:40vw}
+table.t .pv .barstage{aspect-ratio:480/76;background:#5E8F6E}
+table.t .pv .sbar{top:7%}
+.genwrap{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-top:12px}
+.genwrap table.t td:nth-child(3){white-space:nowrap}
+.genwrap table.t td:nth-child(2){min-width:12em}

@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>[學習]動畫字幕技巧｜讓每一句台詞都清清楚楚</title>
+<link rel="stylesheet" href="assets/blocks.css">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/sub.css">
+</head>
+<body>
+<div class="layout">
+<nav class="side" aria-label="目錄">
+  <b>開始</b>
+  <a href="#how"><span class="n">?</span>怎麼用</a>
+  <a href="#play"><span class="n">▶</span>先看一次</a>
+  <b>字幕技巧</b>
+  <a href="#why"><span class="n">1</span>為什麼用字幕</a>
+  <a href="#parts"><span class="n">2</span>三個零件</a>
+  <a href="#name"><span class="n">3</span>名字一模一樣</a>
+  <a href="#clash"><span class="n">4</span>兩個人同時說</a>
+  <a href="#make"><span class="n">5</span>在 Scratch 裡做</a>
+  <b>動手做</b>
+  <a href="#gen"><span class="n">✎</span>台詞檢查＋產生器</a>
+  <a href="#mine"><span class="n">✓</span>加到我的動畫</a>
+</nav>
+
+<main>
+<section class="hero">
+  <h1>💬 動畫字幕技巧</h1>
+  <p>Scratch 的「說」會在角色頭上冒出泡泡，可是泡泡有時候太小、會跑出舞台、還會擋住別的角色。
+  這裡教你另一種做法：<b>像電影一樣，把台詞放在畫面下方的字幕條</b>，每一句都一樣大、一樣清楚。</p>
+  <div class="credit">📼 範例是<b>《小貓送信記》字幕版</b>：郵差小貓要在天黑前把生日卡送到小狗家，觀看者幫牠做兩次選擇。
+  整部動畫 20 句台詞，全部都用字幕條呈現。</div>
+</section>
+
+<section class="card" id="how">
+  <h2>📦 怎麼用</h2>
+  <div class="grid2">
+    <div class="box"><h3>步驟</h3><ol>
+      <li>先看一次動畫，注意下方的<b>字幕條</b></li>
+      <li>照 1～5 讀下去：每一段都有原本的積木和<b>小實驗</b></li>
+      <li>第 4 段有一個<b>測試時的小發現</b>：兩個角色同時說話，字幕會被蓋掉</li>
+      <li>用「台詞檢查」把你自己的台詞貼進去，檢查有沒有問題</li>
+      <li>照最後的小清單，把字幕加到你的動畫</li>
+    </ol></div>
+    <div class="box"><h3>兩種檔案</h3>
+      <p style="margin:0"><a class="file dl" href="範例/字幕_原版.sb3" download>⬇ 字幕_原版.sb3</a>　原本的檔案，一塊都沒改。</p>
+      <p style="margin:.5em 0 0"><a class="file dl" href="範例/字幕_改良版.sb3" download>⬇ 字幕_改良版.sb3</a>　修好「同時說話」的問題、找不到造型會提醒，每段程式旁邊有中文註解。<b>建議下載這個。</b></p>
+      <p style="margin:.5em 0 0;font-size:.9rem;color:var(--ink2)">用 Scratch 打開：「檔案 → 從你的電腦挑選」。</p>
+    </div>
+  </div>
+</section>
+
+<section class="card" id="play">
+  <h2>▶ 先看一次</h2>
+  <p style="margin:.3em 0 0">按 <b>▶ 開始</b>，再<b>點一下舞台</b>，就可以用鍵盤 <kbd>←</kbd> <kbd>→</kbd> 選擇（網頁版只用鍵盤，不開攝影機）。
+  選擇 2 選 <kbd>→</kbd>（幫青蛙）或 <kbd>←</kbd>（趕路），注意青蛙有沒有說話。</p>
+  <div class="grid2">
+    <div><div class="seg" role="group" aria-label="選擇版本" data-k="ver">
+        <button type="button" aria-pressed="true" data-src="播放/原版/index.html">原版</button>
+        <button type="button" aria-pressed="false" data-src="播放/改良版/index.html">改良版</button></div>
+      <div class="playerwrap" style="margin-top:8px"><iframe class="player" id="player" src="播放/原版/index.html" title="小貓送信記字幕版播放器" loading="lazy"></iframe></div></div>
+    <div class="box"><h3>故事和台詞</h3>
+      <ol class="tl">
+        <li><span class="s">片頭</span><span>小貓：我是郵差小貓！／今天要把生日卡送給山上的小狗。／天黑以前一定要送到！請你幫我做決定！</span></li>
+        <li><span class="s">岔路</span><span>小貓：前有有兩條路....／大路比較遠，捷徑又黑又暗。／你幫我選一條路！<br><b>選擇 1</b>：← 大路　→ 暗暗的捷徑</span></li>
+        <li><span class="s">結果 1</span><span>←「大路好安全，花都在對我笑！」　→「好暗好可怕....我繞了好久才走出來！」</span></li>
+        <li><span class="s">小河</span><span>青蛙：嗚嗚~我的荷葉船被沖走了！！！<br>小貓：怎麼辦？我還要趕路...／要幫青蛙，還是趕快過河呢？<br><b>選擇 2</b>：→ 幫青蛙　← 趕路</span></li>
+        <li><span class="s">結果 2</span><span>→ 小貓「我來幫你找船！」青蛙「謝謝你！我載妳過河！」<br>← 小貓「對不起，我要趕路了！」青蛙「嗚嗚......」小貓「哎呀！跳石頭時，信淋濕了！」</span></li>
+        <li><span class="s">結局</span><span>兩次都選對 → 派對「生日快樂！」；否則 → 天黑了，派對結束了</span></li>
+      </ol>
+      <p style="margin:.4em 0 0;font-size:.9rem">⚠ 在<b>原版</b>裡，結果 2 青蛙的兩句話都<b>看不到</b>。為什麼？看第 4 段。</p>
+    </div>
+  </div>
+</section>
+
+<section class="card" id="why">
+  <h2>1　為什麼用字幕？</h2>
+  <div class="tech">
+    <div class="grid2">
+      <div>
+        <p style="margin-top:0">一樣的三句台詞，切換看看「說話泡泡」和「字幕條」哪一種看得比較清楚。</p>
+        <table class="t">
+          <thead><tr><th></th><th>說話泡泡（說／想）</th><th>字幕條</th></tr></thead>
+          <tbody>
+            <tr><td>位置</td><td>跟著角色，可能跑出舞台、擋到別人</td><td>固定在下方，眼睛不用找</td></tr>
+            <tr><td>字的大小、顏色</td><td>不能改</td><td>自己畫，想多大就多大</td></tr>
+            <tr><td>誰在說話</td><td>一看就知道</td><td>要自己標（例如「青蛙：」）</td></tr>
+            <tr><td>要準備的東西</td><td>不用準備</td><td>每一句都要做一個造型</td></tr>
+          </tbody>
+        </table>
+        <div class="why">💡 字幕條比較適合<b>動畫</b>：台詞多、觀看者要讀清楚。只有一兩個字的驚嘆（「哇！」）用泡泡也很好，兩種可以一起用。</div>
+      </div>
+      <div class="demo" data-demo="bubble"><h4>🧪 小實驗：泡泡 vs 字幕</h4>
+        <div class="mstage" data-k="st"></div>
+        <div class="btnrow">
+          <div class="seg" role="group" aria-label="顯示方式" data-k="mode">
+            <button type="button" aria-pressed="true" data-v="bubble">說話泡泡</button>
+            <button type="button" aria-pressed="false" data-v="sub">字幕條</button></div>
+          <button class="btn" type="button" data-k="go">▶ 演一次</button>
+        </div>
+        <label class="chkline"><input type="checkbox" data-k="who">字幕前面加上說話的人（例如「青蛙：」）</label>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="card" id="parts">
+  <h2>2　字幕系統的三個零件</h2>
+  <div class="parts">
+    <div class="box"><h3>① 變數「字幕」</h3><p>在舞台建立，<b>適用於所有角色</b>。誰要說話，就把它設成那句話；說完設成空的。</p></div>
+    <div class="box"><h3>② 角色「字幕條」</h3><p>整部動畫只有它負責顯示字幕。每一句話都有一個造型，名字是「<b>字幕_</b>」接那句話。</p></div>
+    <div class="box"><h3>③ 說話的角色</h3><p>不用「說」，改成：<b>字幕 設為</b> 那句話 → <b>等待</b> 幾秒 → <b>字幕 設為</b>（空）。</p></div>
+  </div>
+  <div class="tech">
+    <h3>字幕條：一直看「字幕」是什麼，就換成那個造型<span class="k">外觀・運算</span></h3>
+    <div class="grid2">
+      <div class="blkbox"><div class="cap">字幕條：當綠旗被點擊（原版）</div><div data-blk="原/字幕條/flag"></div></div>
+      <div>
+        <p style="margin-top:0">重點是這一塊：</p>
+        <p class="formula">造型換成（字串組合「字幕_」和（字幕））</p>
+        <p>如果「字幕」是「我是郵差小貓！」，字串組合起來就是「<b>字幕_我是郵差小貓！</b>」，正好是一個造型的名字 → 字幕條就換成那一句。</p>
+        <p>「字幕」是空的 → 藏起來。每次顯示都<b>移到最上層</b>，字幕才不會被角色擋住。</p>
+        <div class="bar-sample" aria-label="字幕條造型的樣子"><img src="assets/img/bar.svg" alt="字幕條造型：深色圓角長方形，白字「我是郵差小貓！」"></div>
+        <p style="margin:.2em 0 0;font-size:.85rem;color:var(--ink2)">↑ 造型「字幕_我是郵差小貓！」的樣子（寬 474、高 66）</p>
+      </div>
+    </div>
+  </div>
+  <div class="tech">
+    <h3>說話的角色：設字幕 → 等 → 清掉<span class="k">變數</span></h3>
+    <div class="grid2">
+      <div class="blkbox"><div class="cap">小貓：當收到「情境1」（原版）</div><div data-blk="原/小貓/情境1"></div></div>
+      <div>
+        <p style="margin-top:0">「等待 2 秒」就是這句字幕要停留多久。一般一秒大約讀 4～5 個字，<b>字數 ÷ 4</b> 再加一點點，觀看者才讀得完。</p>
+        <p>原本的檔案旁邊還留著舊的寫法（沒有接在程式上，不會執行），對照看看：</p>
+        <div class="blkbox"><div class="cap">小貓：舊寫法「說…秒」</div><div data-blk="原/小貓/零散0"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="card" id="name">
+  <h2>3　造型名字要一模一樣</h2>
+  <div class="tech">
+    <div class="grid2">
+      <div>
+        <p style="margin-top:0">字幕條是用「<b>名字</b>」找造型的。只要差一點點（全形「！」變成半形「!」、多一個空白、少一個點），就找不到。</p>
+        <p><b>找不到的時候會怎樣？</b>Scratch 不會出錯，也不會提醒你，它就<b>不換造型</b> → 畫面上還是<b>上一句</b>字幕。觀看者會看到錯的台詞，你也很難發現。</p>
+        <div class="find">🔍 <b>找找看</b>：範例的「前<b>有有</b>兩條路....」是打錯字，可是字幕顯示正常。因為積木和造型名稱<b>錯得一模一樣</b>！想改字的話，積木和造型名稱要一起改。</div>
+        <div class="try"><b>✏ 改良版的做法</b>：換完造型後，檢查「造型名稱」是不是等於「字幕_」接那句話。不是 → 換成紅色的「字幕_找不到」，再用泡泡把那句話說出來，一看就知道少做了哪一句。</div>
+        <div class="blkbox" style="margin-top:10px"><div class="cap">字幕條：當綠旗被點擊（改良版）</div><div data-blk="改/字幕條/flag"></div></div>
+      </div>
+      <div class="demo" data-demo="name"><h4>🧪 小實驗：字幕條找得到造型嗎？</h4>
+        <label for="name-pick" style="font-size:.9rem">選一句台詞：</label>
+        <select id="name-pick" data-k="pick" class="sel"></select>
+        <label for="name-text" style="font-size:.9rem;display:block;margin-top:6px">「字幕」設為（可以自己改）：</label>
+        <input id="name-text" type="text" data-k="text" class="inp" autocomplete="off">
+        <div class="btnrow" data-k="typos" aria-label="常見的打錯方式">
+          <button class="btn sm" type="button" data-t="half">！→ 半形 !</button>
+          <button class="btn sm" type="button" data-t="space">後面多一個空白</button>
+          <button class="btn sm" type="button" data-t="dot">少一個點</button>
+          <button class="btn sm" type="button" data-t="comma">，→ 半形 ,</button>
+        </div>
+        <div class="btnrow"><div class="seg" role="group" aria-label="版本" data-k="ver">
+          <button type="button" aria-pressed="true" data-v="orig">原版字幕條</button>
+          <button type="button" aria-pressed="false" data-v="fix">改良版字幕條</button></div></div>
+        <div class="mstage barstage" data-k="st"></div>
+        <p class="readout" data-k="out" style="margin:6px 0 0"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="card" id="clash">
+  <h2>4　小發現：兩個角色同時說話，字幕會被蓋掉</h2>
+  <p style="margin:.3em 0 0">測試時發現：在原版的「結果 2」，<b>青蛙的兩句話都沒有出現在畫面上</b>（「謝謝你！我載妳過河！」「嗚嗚......」）。
+  可是青蛙的程式明明有設字幕。問題出在<b>同一個時間</b>：</p>
+  <div class="grid2">
+    <div class="box"><h3>選 → 幫青蛙</h3><p style="margin:0">小貓：設「我來幫你找船！」→ 等 2 秒 → <b>清掉</b><br>青蛙：等 2 秒 → <b>設「謝謝你！…」</b><br>
+    兩個「等 2 秒」在<b>同一格</b>結束：青蛙先把字幕設好，小貓馬上把它清掉 → 這一格畫面上是空的，青蛙那句一次都沒出現。</p></div>
+    <div class="box"><h3>選 ← 趕路</h3><p style="margin:0">小貓：一開始就設「對不起，我要趕路了！」<br>青蛙：一開始就設「嗚嗚......」<br>
+    兩個人在<b>同一格</b>設字幕，「字幕」只能放一句話 → 後做的蓋掉先做的。這個檔案是小貓後做，所以青蛙的「嗚嗚」不見了。</p></div>
+  </div>
+  <div class="tech">
+    <div class="demo" data-demo="clash"><h4>🧪 小實驗：一格一格看「字幕」變數</h4>
+      <div class="btnrow">
+        <div class="seg" role="group" aria-label="選擇 2" data-k="path">
+          <button type="button" aria-pressed="true" data-v="right">→ 幫青蛙</button>
+          <button type="button" aria-pressed="false" data-v="left">← 趕路</button></div>
+        <div class="seg" role="group" aria-label="版本" data-k="ver">
+          <button type="button" aria-pressed="true" data-v="orig">原版</button>
+          <button type="button" aria-pressed="false" data-v="fix">改良版</button></div>
+        <div class="seg" role="group" aria-label="同一格裡誰先做" data-k="order">
+          <button type="button" aria-pressed="true" data-v="frog">青蛙先做（這個檔案實際的順序）</button>
+          <button type="button" aria-pressed="false" data-v="cat">小貓先做</button></div>
+      </div>
+      <div class="lanes" data-k="lanes"></div>
+      <div class="btnrow"><button class="btn" type="button" data-k="go">▶ 播放</button><span class="readout" data-k="out"></span></div>
+      <div class="barstage mstage" data-k="st" style="max-width:520px;margin-top:8px"></div>
+      <p data-k="sum" style="margin:6px 0 0"></p>
+    </div>
+    <div class="why">🤔 <b>「同一格」是什麼？</b>Scratch 每秒畫 30 次畫面（30 格）。同一格裡，每個角色的程式輪流做一小段，<b>全部做完才畫一次畫面</b>。
+    所以同一格裡字幕被設了又清掉，觀看者根本看不到。誰先做誰後做是 Scratch 決定的（和角色的圖層有關），<b>不要賭運氣</b>。</div>
+  </div>
+
+  <div class="tech">
+    <h3>兩個規則，就不會被蓋掉<span class="k">改良版</span></h3>
+    <div class="grid2">
+      <div class="box"><h3>規則 ① 只清掉自己的字幕</h3>
+        <p style="margin:0">清空前先看一下：「字幕」還是我剛剛說的那句嗎？是才清。別人已經換成新的一句，就不要動它。</p>
+        <p class="formula">如果〈（字幕）＝ 我說的那句〉那麼　字幕 設為（空）</p></div>
+      <div class="box"><h3>規則 ② 輪流說</h3>
+        <p style="margin:0">同一幕有兩個角色要說話，後說的人要先<b>等</b>前一個說完。原版「趕路」時青蛙和小貓同時開口，改良版讓青蛙先等 2 秒，小貓也等青蛙哭完（2 秒）才說「哎呀」。</p></div>
+    </div>
+    <div class="fullcode"><div class="row">
+      <div class="blkbox"><div class="cap">小貓：當收到「結果2」（原版）</div><div data-blk="原/小貓/結果2"></div></div>
+      <div class="blkbox"><div class="cap">小貓：當收到「結果2」（改良版）</div><div data-blk="改/小貓/結果2"></div></div>
+      <div class="blkbox"><div class="cap">青蛙：當收到「結果2」（原版）</div><div data-blk="原/青蛙/結果2"></div></div>
+      <div class="blkbox"><div class="cap">青蛙：當收到「結果2」（改良版）</div><div data-blk="改/青蛙/結果2"></div></div>
+    </div></div>
+    <div class="try"><b>✏ 進階：做成自訂積木</b>：每個會說話的角色都做一個自訂積木「<b>字幕（話）（秒）</b>」：字幕 設為 話 → 等待 秒 → 如果 字幕 = 話 那麼 字幕 設為（空）。
+    以後說話只要一塊積木，規則 ① 也自動做到了。</div>
+  </div>
+</section>
+
+<section class="card" id="make">
+  <h2>5　在 Scratch 裡做字幕條</h2>
+  <div class="grid2">
+    <div class="box"><h3>做造型</h3><ol>
+      <li>新增角色「字幕條」，用<b>向量模式</b>畫一個深色圓角長方形（寬約 470、高約 60），放在舞台下方。</li>
+      <li>用<b>文字工具</b>（T）打第一句話，白色、大約 20 號字，放在長方形中間。</li>
+      <li>造型名稱改成「<b>字幕_</b>」接那句話。<br>💡 小技巧：先在「字幕 設為」積木裡打好那句話，<b>全選 → 複製（Ctrl＋C）</b>，再貼到造型名稱，就不會打錯。</li>
+      <li>在造型上按右鍵 → <b>複製</b> → 改文字、改名稱。每一句一個造型。</li>
+      <li>多做一個紅色的「<b>字幕_找不到</b>」，檢查用。</li>
+    </ol></div>
+    <div class="box"><h3>寫程式</h3><ol>
+      <li>舞台：建立變數「<b>字幕</b>」，選「<b>適用於所有角色</b>」，取消勾選（不要顯示變數框）。</li>
+      <li>綠旗後先把「字幕」設成空的（範例在舞台的「初始化」）。</li>
+      <li>字幕條：照第 2、3 段的程式（改良版那段）。</li>
+      <li>說話的角色：字幕 設為 → 等待 → 只清掉自己的字幕。</li>
+      <li>導演在等觀看者選擇時，先把字幕清空，選項牌才不會和字幕擠在一起（範例的舞台有這塊）。</li>
+    </ol>
+    <div class="warn" style="margin-top:8px">⏱ <b>比賽時間有限</b>：每句台詞都要做一個造型，台詞越多越花時間。每一幕 1～2 句、每句 20 個字以內就好。</div></div>
+  </div>
+</section>
+
+<section class="card" id="gen">
+  <h2>✎ 台詞檢查＋字幕條產生器</h2>
+  <p style="margin:.3em 0 0">一行一句台詞貼進來。網頁會檢查每一句會不會太長、有沒有重複或多餘的空白，並列出要做的造型名稱。
+  也可以直接<b>下載做好的字幕條角色</b>（.sprite3），在 Scratch 用「上傳角色」加進你的作品，練習時省下畫造型的時間。</p>
+  <div class="genwrap">
+    <div class="demo" data-demo="gen"><h4>台詞（一行一句）</h4>
+      <textarea data-k="text" class="inp" rows="9" aria-label="台詞，一行一句"></textarea>
+      <div class="btnrow"><button class="btn" type="button" data-k="dl">⬇ 下載 字幕條.sprite3</button><span class="readout" data-k="out"></span></div>
+      <p style="margin:6px 0 0;font-size:.88rem;color:var(--ink2)">字幕條裡已經有改良版的程式和「字幕_找不到」造型；作品裡已經有變數「字幕」就會直接用它，沒有的話匯入時會自動建立（適用於所有角色）。
+      造型的字是可以編輯的文字，在造型編輯器裡還可以再改顏色、大小。</p>
+    </div>
+    <div><table class="t" data-k="tbl" aria-live="polite"></table></div>
+  </div>
+  <div class="warn">🏆 正式比賽現場不能開這個網頁，字幕造型要自己在 Scratch 裡做（第 5 段）。這個產生器是<b>練習</b>用的。</div>
+</section>
+
+<section class="card" id="mine">
+  <h2>✓ 把字幕加到我的動畫</h2>
+  <div class="grid2">
+    <div class="box"><h3>小清單</h3><div class="chk">
+      <label><input type="checkbox" data-save="m1">舞台有變數「字幕」（適用於所有角色），變數框沒有顯示</label>
+      <label><input type="checkbox" data-save="m2">每一句台詞都有一個「字幕_○○」造型，名字和積木一模一樣</label>
+      <label><input type="checkbox" data-save="m3">字幕條每次顯示都「移到最上層」</label>
+      <label><input type="checkbox" data-save="m4">只清掉自己的字幕（如果 字幕 = 我說的那句）</label>
+      <label><input type="checkbox" data-save="m5">同一幕兩個人說話時，後說的人會先等</label>
+      <label><input type="checkbox" data-save="m6">每句停留的秒數夠讀完（字數 ÷ 4 秒以上）</label>
+      <label><input type="checkbox" data-save="m7">從頭看一次：沒有出現紅色「找不到」，也沒有哪一句沒出現</label>
+    </div></div>
+    <div class="box"><h3>讓字幕更好看</h3><ul>
+      <li>字幕前面加說話的人：「青蛙：嗚嗚......」</li>
+      <li>不同角色用不同顏色的字幕條（造型複製後改顏色）</li>
+      <li>旁白用另一種樣式，例如淡黃色、字比較小</li>
+      <li>字幕出現時用幻影從 100 淡入，看起來更柔和</li>
+    </ul></div>
+  </div>
+</section>
+
+<footer>範例：《小貓送信記》字幕版｜積木圖由 .sb3 自動轉出｜改良版只改字幕相關的程式</footer>
+</main>
+</div>
+<script src="assets/blk.js"></script>
+<script src="assets/scripts.js"></script>
+<script src="assets/story.js"></script>
+<script src="assets/subbar.js"></script>
+<script src="assets/sprite3.js"></script>
+<script src="assets/demos.js"></script>
+</body>
+</html>

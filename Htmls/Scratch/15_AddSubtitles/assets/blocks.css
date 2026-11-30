@@ -1,0 +1,101 @@
+/* 積木外觀：取自 20260926_Scratch函式庫_Web（style.css 的 Scratch 九色、.sb、.cwrap；anim.css 的 blk.js 樣式） */
+:root{
+  --cream:#FFF8F0; --paper:#FFFFFF; --paper2:#FFF1E4; --ink:#4A4038; --ink2:#8C7F73; --line:#F0DFCC;
+  --accent:#FF9E4A; --accent-d:#E07C22; --ok:#3FAE86; --no:#E8607D;
+  --shadow:0 10px 24px rgba(255,158,74,.16); --shadow-s:0 4px 12px rgba(255,158,74,.14);
+  --f-round:'M PLUS Rounded 1c','Noto Sans TC','Microsoft JhengHei',system-ui,sans-serif;
+  --f-num:'Nunito','M PLUS Rounded 1c',sans-serif;
+  /* Scratch 官方九色 */
+  --c-motion:#4C97FF;  --c-motion-d:#3373CC;
+  --c-looks:#9966FF;   --c-looks-d:#774DCB;
+  --c-sound:#CF63CF;   --c-sound-d:#BD42BD;
+  --c-events:#FFBF00;  --c-events-d:#CC9900;
+  --c-control:#FFAB19; --c-control-d:#CF8B17;
+  --c-sensing:#5CB1D6; --c-sensing-d:#2E8EB8;
+  --c-operators:#59C059;--c-operators-d:#389438;
+  --c-variables:#FF8C1A;--c-variables-d:#DB6E00;
+  --c-myblocks:#FF6680; --c-myblocks-d:#FF3355;
+}
+/* ===== Scratch 積木外觀 ===== */
+.sb{display:inline-flex;align-items:center;gap:7px;padding:9px 14px;border-radius:7px;color:#fff;
+  font-family:var(--f-round);font-weight:700;font-size:.95rem;line-height:1.45;white-space:nowrap;
+  box-shadow:0 3px 0 rgba(0,0,0,.18);position:relative}
+.sb.round{border-radius:999px;padding:7px 16px}
+.sb.hat{border-radius:16px 16px 7px 7px}
+.sb.bool{border-radius:999px;transform:skewX(-8deg)}
+.sb.motion{background:var(--c-motion);box-shadow:0 3px 0 var(--c-motion-d)}
+.sb.looks{background:var(--c-looks);box-shadow:0 3px 0 var(--c-looks-d)}
+.sb.sound{background:var(--c-sound);box-shadow:0 3px 0 var(--c-sound-d)}
+.sb.events{background:var(--c-events);box-shadow:0 3px 0 var(--c-events-d)}
+.sb.control{background:var(--c-control);box-shadow:0 3px 0 var(--c-control-d)}
+.sb.sensing{background:var(--c-sensing);box-shadow:0 3px 0 var(--c-sensing-d)}
+.sb.operators{background:var(--c-operators);box-shadow:0 3px 0 var(--c-operators-d)}
+.sb.variables{background:var(--c-variables);box-shadow:0 3px 0 var(--c-variables-d)}
+.sb.myblocks{background:var(--c-myblocks);box-shadow:0 3px 0 var(--c-myblocks-d)}
+/* ===== C 型積木 / 帽子 / 結束積木 / 布林 ===== */
+.cwrap{display:inline-block;vertical-align:top}
+.cwrap.motion{--cc:var(--c-motion);--ccd:var(--c-motion-d)}
+.cwrap.looks{--cc:var(--c-looks);--ccd:var(--c-looks-d)}
+.cwrap.sound{--cc:var(--c-sound);--ccd:var(--c-sound-d)}
+.cwrap.events{--cc:var(--c-events);--ccd:var(--c-events-d)}
+.cwrap.control{--cc:var(--c-control);--ccd:var(--c-control-d)}
+.cwrap.sensing{--cc:var(--c-sensing);--ccd:var(--c-sensing-d)}
+.cwrap.operators{--cc:var(--c-operators);--ccd:var(--c-operators-d)}
+.cwrap.variables{--cc:var(--c-variables);--ccd:var(--c-variables-d)}
+.cwrap.myblocks{--cc:var(--c-myblocks);--ccd:var(--c-myblocks-d)}
+.cwrap .chead,.cwrap .cmid,.cwrap .cfoot{background:var(--cc);color:#fff;font-weight:700;font-size:.93rem;
+  font-family:var(--f-round);display:flex;align-items:center;gap:7px;padding:8px 14px;white-space:nowrap}
+.cwrap .chead{border-radius:7px 7px 0 0}
+.cwrap .cmid{border-radius:0}
+.cwrap .cfoot{border-radius:0 0 7px 7px;height:16px;padding:0 14px;box-shadow:0 3px 0 var(--ccd)}
+.cwrap .cbody{border-left:15px solid var(--cc);padding:6px 0 6px 10px;min-height:22px;
+  background:color-mix(in srgb,var(--cc) 8%,transparent)}
+.cwrap.forever .cfoot{border-radius:0 0 7px 7px}
+.sb.cap{box-shadow:0 3px 0 rgba(0,0,0,.18)}
+/* ===== 清單（Scratch 裡是比變數深一點的橘色） ===== */
+.sb.listtone{background:#FF661A;box-shadow:0 3px 0 #E64D00}
+.cwrap.listtone{--cc:#FF661A;--ccd:#E64D00}
+
+/* ===== 函式積木：定義做成帽子頭的 C 型 ===== */
+.cwrap.myblocks .chead{border-radius:16px 16px 0 0;padding-top:12px}
+.argpill{background:#fff;color:#3B4252;border-radius:999px;padding:3px 13px;
+  font-family:var(--f-round);font-weight:700;font-size:.86rem;white-space:nowrap}
+.cwrap.myblocks .cbody{border-left-color:var(--c-myblocks)}
+/* ---------- 積木畫法（blk.js 用） ---------- */
+.bscript{overflow-x:auto;padding:4px 2px 8px}
+.stk{display:flex;flex-direction:column;align-items:flex-start;gap:3px}
+.brow{display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap}
+.brow>.sb,.brow>.cwrap{flex:0 0 auto}
+.bnote{font-size:.8rem;color:var(--ink2);background:var(--paper);border:2px dashed var(--line);border-radius:12px;
+  padding:2px 10px;font-weight:700;max-width:230px;line-height:1.5}
+.sb .tx,.cwrap .tx{white-space:nowrap}
+.nv{background:#fff;color:#3B4252;border-radius:999px;padding:1px 10px;font-family:var(--f-num);font-weight:800;
+  font-size:.86rem;min-width:28px;text-align:center;display:inline-block}
+.nv.sv{font-family:var(--f-round);font-weight:700}
+.dd{background:rgba(0,0,0,.18);border:1px solid rgba(0,0,0,.12);border-radius:999px;padding:1px 10px;font-size:.86rem;
+  font-weight:700;white-space:nowrap}
+.dd i{font-style:normal;font-size:.7rem;opacity:.85}
+.rp{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:3px 10px;color:#fff;font-weight:700;
+  font-size:.86rem;border:1px solid rgba(0,0,0,.15);white-space:nowrap}
+.bl{display:inline-flex;align-items:center;gap:6px;padding:3px 16px;color:#fff;font-weight:700;font-size:.86rem;
+  clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,10px 100%,0 50%);white-space:nowrap}
+.bl.empty{min-width:44px;height:24px;background:rgba(0,0,0,.25)}
+.rp.motion,.bl.motion{background:var(--c-motion)} .rp.looks,.bl.looks{background:var(--c-looks)}
+.rp.sound,.bl.sound{background:var(--c-sound)} .rp.events,.bl.events{background:var(--c-events)}
+.rp.control,.bl.control{background:var(--c-control)} .rp.sensing,.bl.sensing{background:var(--c-sensing)}
+.rp.operators,.bl.operators{background:var(--c-operators)} .rp.variables,.bl.variables{background:var(--c-variables)}
+.rp.myblocks,.bl.myblocks{background:var(--c-myblocks)}
+.rp.operators{background:color-mix(in srgb,var(--c-operators) 88%,#000)}
+.rp.operators .rp.operators{background:var(--c-operators)}
+.bl.operators .bl.operators{background:color-mix(in srgb,var(--c-operators) 85%,#000)}
+.flagi{color:#4CBF56;background:#fff;border-radius:6px;padding:0 5px;font-size:.9rem;line-height:1.4}
+.sb.def{border-radius:18px 18px 7px 7px;padding:14px 14px 10px;background:var(--c-myblocks);box-shadow:0 3px 0 var(--c-myblocks-d)}
+.sb.def .proto{display:inline-flex;align-items:center;gap:7px;background:var(--c-myblocks-d);border-radius:7px;
+  padding:6px 12px;border:1px solid rgba(0,0,0,.12)}
+.sb.def .proto .rp.myblocks{background:var(--c-myblocks);border-color:rgba(255,255,255,.35)}
+.sb.hl,.cwrap.hl>.chead{outline:3px solid var(--accent);outline-offset:3px}
+.sb.hl.def{outline-offset:3px}
+.cwrap .cmid{padding:6px 14px}
+.cwrap .cfoot{display:flex;justify-content:flex-end;align-items:center}
+.cwrap .cfoot .loopi{font-size:.85rem;line-height:1;color:#fff;opacity:.9}
+.cwrap.forever .cfoot{height:20px}

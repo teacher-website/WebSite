@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>[學習]片頭動畫特效技巧~by 李昀宸</title>
+<link rel="stylesheet" href="assets/blocks.css">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<div class="layout">
+<nav class="side" aria-label="目錄">
+  <b>開始</b>
+  <a href="#how"><span class="n">?</span>怎麼用</a>
+  <a href="#list"><span class="n">★</span>技巧總表</a>
+  <b>三個範例</b>
+  <a href="#ex1"><span class="n">1</span>橘貓開場</a>
+  <a href="#ex2"><span class="n">2</span>滾球開場</a>
+  <a href="#ex3"><span class="n">3</span>彩光閃爍開場</a>
+  <b>動手做</b>
+  <a href="#mine"><span class="n">✎</span>做自己的片頭</a>
+</nav>
+
+<main>
+<section class="hero">
+  <h1>🎬 片頭動畫特效技巧</h1>
+  <p>作品一打開，標題「啵」一聲 Q 彈跳出來、球滾過去把字帶出來、文字閃著彩光……好的片頭讓人一看就想玩下去。
+  這裡有三個真的開場動畫，每一個都拆開來告訴你：<b>它用了哪幾招、每一招是哪幾塊積木</b>。</p>
+  <div class="credit">🧡 <b>三個範例都是昀宸做的</b>（她的作品 tamagocat 的開場）。她想分享給其他組，
+  而且說<b>程式可以全部公開、不藏私</b>！所以這裡的積木都是她原本的程式，也可以下載回去研究、改成你自己的。</div>
+</section>
+
+<section class="card" id="how">
+  <h2>📦 怎麼用</h2>
+  <div class="grid2">
+    <div class="box"><h3>每個範例的步驟</h3><ol>
+      <li>先按播放器的 <b>▶ 開始</b>，看完整個片頭（可以多看幾次）</li>
+      <li>對照右邊的<b>時間軸</b>，說說看每一秒發生了什麼</li>
+      <li>往下看<b>拆解</b>：每一招的說明、昀宸的積木、小實驗</li>
+      <li>下載 <span class="file">註解版 .sb3</span>，用 Scratch 打開（「檔案 → 從你的電腦挑選」），每段程式旁邊都有黃色註解</li>
+      <li>照「<b>改改看</b>」改數字，看看效果變成怎樣</li>
+    </ol></div>
+    <div class="box"><h3>兩種檔案</h3>
+      <p style="margin:0"><b>原版</b>：昀宸的原檔，一塊都沒改。</p>
+      <p style="margin:.4em 0 0"><b>註解版</b>：程式和原版一模一樣，只多了中文註解，程式也重新排整齊，比較好讀。<b>建議先下載這個。</b></p>
+      <p style="margin:.4em 0 0">💡 片頭裡的英文 <b>tamagocat</b> 是昀宸作品的名字。做你自己的片頭時，換成你的作品名稱和角色。</p>
+    </div>
+  </div>
+</section>
+
+<section class="card" id="list">
+  <h2>★ 技巧總表</h2>
+  <p style="margin:.3em 0 0">點技巧名稱可以直接跳到說明。</p>
+  <table class="t">
+    <thead><tr><th>技巧</th><th>看起來像</th><th>關鍵積木</th><th>範例</th></tr></thead>
+    <tbody>
+      <tr><td><a href="#t-clone">一個角色、很多分身</a></td><td>背景、貓、閃光都是同一個角色</td><td>建立分身＋看「造型編號」分工</td><td>1</td></tr>
+      <tr><td><a href="#t-pop">從 0 長大＋跳一下</a></td><td>角色「啵」一聲冒出來</td><td>尺寸改變、y 改變</td><td>1</td></tr>
+      <tr><td><a href="#t-jelly">Q彈（魚眼）</a></td><td>像果凍被壓一下</td><td>魚眼效果＋尺寸一起變</td><td>1</td></tr>
+      <tr><td><a href="#t-spin">轉圈放大消失</a></td><td>捲進漩渦不見了</td><td>右轉＋尺寸＋幻影</td><td>1</td></tr>
+      <tr><td><a href="#t-fall">越掉越快</a></td><td>受到重力掉下去</td><td>每一格「掉下」+1</td><td>1</td></tr>
+      <tr><td><a href="#t-ease">越來越慢地停下</a></td><td>滑過來、輕輕停住</td><td>每次走「剩下距離 ÷ 5」</td><td>2</td></tr>
+      <tr><td><a href="#t-light">剪影→上色、閃白</a></td><td>從白色影子變出顏色</td><td>亮度效果</td><td>2</td></tr>
+      <tr><td><a href="#t-follow">字跟著球出現</a></td><td>球把字滾出來</td><td>別的角色的 x 座標決定造型</td><td>2</td></tr>
+      <tr><td><a href="#t-spring">彈簧放大</a></td><td>變大衝過頭再彈回來</td><td>速度＝差距 ÷ 3 ＋ 速度 × 0.8</td><td>2</td></tr>
+      <tr><td><a href="#t-switch">變數當開關、一起退場</a></td><td>大家同時淡出</td><td>等待直到（開場-控制 = 1）</td><td>2</td></tr>
+      <tr><td><a href="#t-mask">鏤空遮罩</a></td><td>字裡面在變色</td><td>白紙挖洞放上面、彩色圖放下面</td><td>3</td></tr>
+      <tr><td><a href="#t-sin">sin 呼吸閃爍</a></td><td>顏色亮暗來回變</td><td>sin（計時器 × 100）</td><td>3</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ================================================================ 範例 1 -->
+<section class="card lesson" id="ex1">
+  <header><span class="no">1</span><h2>橘貓開場（開場動畫）</h2><span class="tag">分身・Q彈・重力</span></header>
+  <p class="lead">只用<b>一個角色</b>，靠分身演出背景、橘貓、閃光、文字，最後整個畫面掉下去，露出遊戲標題。</p>
+  <div class="grid2">
+    <div><div class="playerwrap"><iframe class="player" src="播放/範例1/index.html" title="範例 1 播放器" loading="lazy"></iframe></div>
+      <p class="mini">按 ▶ 開始。看不清楚？<a href="播放/範例1/index.html" target="_blank" rel="noopener">在新分頁開啟</a></p></div>
+    <div class="box"><h3>⏱ 時間軸</h3><ul class="tl">
+      <li><span class="s">0～0.3 秒</span><span>橘貓從看不見（尺寸 0）長大出來</span></li>
+      <li><span class="s">0.8 秒</span><span>往上跳一下再落下</span></li>
+      <li><span class="s">1.1 秒</span><span>Q 彈一下</span></li>
+      <li><span class="s">1.3 秒</span><span>身邊冒出亮晶晶，閃一下就不見</span></li>
+      <li><span class="s">2.3 秒</span><span>一邊轉圈一邊變大、變透明，消失</span></li>
+      <li><span class="s">約 4 秒</span><span>換成 tamagocat 文字，慢慢浮現，再 Q 彈一下</span></li>
+      <li><span class="s">約 6 秒</span><span>整個畫面越掉越快地掉出舞台，露出後面的遊戲標題</span></li>
+    </ul>
+    <div class="sprites" aria-label="角色"><span>🎭 角色只有一個：<b>開頭</b></span><span>造型：背景、橘貓、亮、空、字</span></div>
+    </div>
+  </div>
+  <p style="margin:12px 0 0"><a class="file dl" href="範例/範例1_開場動畫_註解版.sb3" download>⬇ 範例1_開場動畫_註解版.sb3</a>
+  <a class="file dl" href="範例/範例1_開場動畫_原版.sb3" download>⬇ 原版</a></p>
+
+  <div class="tech" id="t-clone">
+    <h3>① 一個角色、很多分身：用「造型」分工<span class="k">控制</span></h3>
+    <p>按下綠旗時，本體先換成「背景」造型做一個分身，再換成「橘貓」造型做第二個分身，然後自己藏起來、換成「空」造型。
+    <b>分身會繼承本體當時的造型</b>，所以「當分身產生」時，只要看自己的造型編號，就知道自己該演哪個角色。</p>
+    <div class="grid2">
+      <div class="blkbox"><div class="cap">當綠旗被點擊（本體）</div><div data-blk="1/開頭/3"></div></div>
+      <div class="box"><h3>當分身產生：看造型編號分工</h3><ul>
+        <li>造型 <b>1</b>（背景）→ 移到最上層再往後 2 層，當背景</li>
+        <li>造型 <b>3</b>（亮）→ 閃一下就刪掉自己（見 ④）</li>
+        <li>其他（<b>橘貓</b>）→ 演完整段：長大、跳、Q彈、轉圈、換字……</li>
+        <li>本體自己是造型 <b>4</b>（空），之後收到「開頭:亮」時，靠「造型編號 = 4」認出自己</li>
+      </ul></div>
+    </div>
+    <details><summary>看「當分身產生」的完整積木（很長）</summary><div class="blkbox"><div data-blk="1/開頭/2"></div></div></details>
+    <div class="why">🤔 <b>為什麼這樣做？</b>片頭的東西全部在同一個角色裡，複製到別的作品時<b>只要搬一個角色</b>，不會漏東漏西。</div>
+  </div>
+
+  <div class="tech" id="t-pop">
+    <h3>② 從 0 長大＋跳一下<span class="k">外觀・動作</span></h3>
+    <p>橘貓分身一出生尺寸是 <b>0</b>（看不見），「尺寸改變 10」做 10 次 → 長到 100，看起來像「啵」一聲冒出來。
+    接著「y 改變 5」做 5 次、「y 改變 −5」做 5 次 → 跳一下再落回原位。</p>
+    <div class="try"><b>✏ 改改看</b>：把「重複 10 次／尺寸改變 10」改成「重複 20 次／尺寸改變 5」，冒出來變快還是變慢？為什麼最後一樣是 100？</div>
+  </div>
+
+  <div class="tech" id="t-jelly">
+    <h3>③ Q彈：魚眼效果＋尺寸一起變<span class="k">外觀・自訂積木</span></h3>
+    <p><b>魚眼</b>效果會讓圖的中間鼓起來。昀宸把「魚眼變大＋尺寸大一點」和「魚眼變小＋尺寸小一點」接在一起，
+    圖就像果凍被壓一下又彈回來。做成<b>自訂積木</b>以後，哪裡想 Q 彈一下，放一塊「Q彈」就好。</p>
+    <div class="grid2">
+      <div class="blkbox"><div class="cap">定義 Q彈（橘貓跳完用）</div><div data-blk="1/開頭/6"></div></div>
+      <div class="box"><h3>三種 Q 彈</h3><ul>
+        <li><b>Q彈</b>：最基本，鼓一下再縮回</li>
+        <li><b>Q彈3</b>：文字落地用，同時往下壓一點、左右抖一下</li>
+        <li><b>Q彈2</b>：範例裡沒有用到，鼓一下後再小晃兩次</li>
+      </ul>
+      <p style="margin:.4em 0 0">⚠ 結束時一定要把<b>魚眼設為 0、尺寸設為 100</b>，不然每彈一次就歪一點。</p></div>
+    </div>
+    <details><summary>看「Q彈3」和「Q彈2」的積木</summary><div class="fullcode"><div class="row">
+      <div class="blkbox"><div class="cap">定義 Q彈3</div><div data-blk="1/開頭/4"></div></div>
+      <div class="blkbox"><div class="cap">定義 Q彈2</div><div data-blk="1/開頭/5"></div></div></div></div></details>
+    <div class="try"><b>✏ 改改看</b>：把「Q彈」裡的魚眼 5 改成 15，或把「重複 4 次」改成 8 次。也試試把「魚眼」換成「漩渦」效果。</div>
+  </div>
+
+  <div class="tech" id="t-spin">
+    <h3>④ 亮晶晶、轉圈放大消失<span class="k">外觀・廣播</span></h3>
+    <p>橘貓 Q 彈完廣播「開頭:亮」。<b>只有本體</b>（造型 4）會做事：換成「亮」造型、尺寸 50、做一個分身。
+    這個亮晶晶分身放大 5 格，再用幻影淡出、刪除自己 → 閃一下。</p>
+    <p>接著橘貓「右轉 5 度＋尺寸 +10＋幻影 +5」做 50 次 → <b>邊轉邊變大邊變透明</b>，像被捲進漩渦。
+    然後轉正、尺寸設回 100、換成「字」造型，幻影 −10 做 10 次 → 文字慢慢浮現。</p>
+    <div class="blkbox"><div class="cap">當收到「開頭:亮」</div><div data-blk="1/開頭/0"></div></div>
+    <div class="why">🤔 幻影效果最多只到 100（全透明）。轉圈時加了 50 次 × 5 ＝ 250，其實到 100 就停住了，所以後面「幻影 −10 做 10 次」剛好從 100 變回 0。</div>
+  </div>
+
+  <div class="tech" id="t-fall">
+    <h3>⑤ 越掉越快：模擬重力<span class="k">變數・動作</span></h3>
+    <p>收到「開頭:消失」，「掉下」先設 10，每一格<b>往下走「掉下」步，再把「掉下」+1</b>：10、11、12……
+    每一格都比上一格走得多，看起來就像東西受到重力、越掉越快。</p>
+    <div class="grid2">
+      <div class="blkbox"><div class="cap">當收到「開頭:消失」</div><div data-blk="1/開頭/1"></div>
+        <p style="margin:6px 0 0;font-size:.88rem">「字串組合 <code>-</code> 和 掉下」會變成 <code>-10</code>、<code>-11</code>……就是負數，往下走。也可以寫成 <code>0 − 掉下</code>。</p></div>
+      <div class="demo" data-demo="fall"><h4>🧪 小實驗：等速 vs 越掉越快（每一格 = 1/30 秒）</h4>
+        <canvas class="plot" data-k="cv" width="560" height="260" style="height:220px" aria-label="兩個方塊往下掉的動畫"></canvas>
+        <div class="btnrow"><button class="btn" data-k="go">▶ 放手</button><span class="readout" data-k="out">左：每格 10 步　右：10、11、12……</span></div>
+      </div>
+    </div>
+    <details><summary>🤔 想一想：「掉下」是所有角色共用的變數，可是本體和兩個分身<b>同時</b>都在跑這段，會怎樣？</summary>
+      三段程式每一格都各加 1，所以「掉下」其實每格加 <b>3</b>，背景掉得比只有一段時快很多：15 格掉了 400 多步，整個掉出舞台。
+      如果「掉下」改成「僅適用於這個角色」（每個分身各有一個），每格只加 1，15 格只掉 10＋11＋…＋24 ＝ 255 步，背景會在舞台下半部直接被刪掉。
+      兩種都試試看，你喜歡哪一種？</details>
+  </div>
+
+  <details class="fullcode"><summary>📜 範例 1 的完整程式（照角色分開）</summary><div data-full="1"></div></details>
+</section>
+
+<!-- ================================================================ 範例 2 -->
+<section class="card lesson" id="ex2">
+  <header><span class="no">2</span><h2>滾球開場（開場動畫2）</h2><span class="tag">平滑移動・彈簧・亮度</span></header>
+  <p class="lead">白色的貓頭從右邊滾進來、越滾越慢地停住，<b>邊滾邊把 TAMAGO 的字帶出來</b>；背景一閃，顏色全部出現，再一起淡出。</p>
+  <div class="grid2">
+    <div><div class="playerwrap"><iframe class="player" src="播放/範例2/index.html" title="範例 2 播放器" loading="lazy"></iframe></div>
+      <p class="mini">按 ▶ 開始。看不清楚？<a href="播放/範例2/index.html" target="_blank" rel="noopener">在新分頁開啟</a></p></div>
+    <div class="box"><h3>⏱ 時間軸</h3><ul class="tl">
+      <li><span class="s">0～0.9 秒</span><span>白色貓頭從右邊滾到左邊，越來越慢；字一個一個長出來</span></li>
+      <li><span class="s">0.9 秒</span><span>背景閃白，貓頭和字從白色變出橘色</span></li>
+      <li><span class="s">1.2 秒</span><span>貓頭彈簧般地變大一下</span></li>
+      <li><span class="s">2.2 秒</span><span>大家一起變白、變透明，退場；貓頭滾回右邊</span></li>
+      <li><span class="s">2.5 秒以後</span><span>露出後面的遊戲標題</span></li>
+    </ul>
+    <div class="sprites" aria-label="角色"><span>🎭 開場-背景</span><span>🎭 開場-球</span><span>🎭 開場-字（造型 0～6）</span></div>
+    </div>
+  </div>
+  <p style="margin:12px 0 0"><a class="file dl" href="範例/範例2_滾球開場_註解版.sb3" download>⬇ 範例2_滾球開場_註解版.sb3</a>
+  <a class="file dl" href="範例/範例2_滾球開場_原版.sb3" download>⬇ 原版</a></p>
+
+  <div class="tech" id="t-ease">
+    <h3>① 越來越慢地停下（平滑移動）＋邊走邊轉<span class="k">動作・運算</span></h3>
+    <p>終點是 x = −160。每一格都走「<b>剩下的距離 ÷ 5</b>」：一開始離很遠，一步走很多；越接近終點，剩下的越少，一步也越小，
+    最後輕輕停住。轉的角度也用「剩下的距離」，所以<b>走越慢、轉越慢，停下時剛好不轉</b>。</p>
+    <p class="formula">x 改變 （−160 − x 座標）÷ 5　　左轉 （−160 − x 座標）度</p>
+    <div class="grid2">
+      <div class="blkbox"><div class="cap">開場-球：當綠旗被點擊</div><div data-blk="2/開場-球/1"></div></div>
+      <div class="demo" data-demo="ease"><h4>🧪 小實驗：把 ÷ 5 換成別的數字</h4>
+        <canvas class="plot" data-k="cv" width="560" height="200" style="height:170px" aria-label="球從右滾到左的軌跡"></canvas>
+        <div class="slider"><label for="ease-n">÷</label><input id="ease-n" type="range" min="2" max="15" step="1" value="5" data-k="n"><output data-k="nv">5</output></div>
+        <div class="btnrow"><button class="btn" data-k="go">▶ 滾</button><span class="readout" data-k="out"></span></div>
+        <p style="margin:4px 0 0;font-size:.85rem;color:var(--ink2)">圓點是每一格（1/30 秒）球的位置：點越密＝走越慢。</p>
+      </div>
+    </div>
+    <div class="try"><b>✏ 改改看</b>：「重複直到」用的是「x 座標<b>四捨五入</b> = −160」。如果拿掉四捨五入，直接比「x 座標 = −160」，會發生什麼事？（提示：每次只走剩下的 1/5，真的走得到嗎？）</div>
+  </div>
+
+  <div class="tech" id="t-light">
+    <h3>② 白色剪影→上色、背景閃白<span class="k">外觀</span></h3>
+    <p><b>亮度效果設為 100</b>，不管原本什麼顏色都會變成全白 → 球和字一開始是白色剪影。
+    球到了以後廣播「開場-亮」：球和字「亮度 −10」做 10 次，慢慢變回原本的顏色；同時背景「亮度 +10」做 10 次，變成全白，像相機閃光。</p>
+    <div class="fullcode"><div class="row">
+      <div class="blkbox"><div class="cap">開場-字：當收到「開場-亮」</div><div data-blk="2/開場-字/0"></div></div>
+      <div class="blkbox"><div class="cap">開場-背景：當收到「開場-亮」</div><div data-blk="2/開場-背景/1"></div></div>
+    </div></div>
+  </div>
+
+  <div class="tech" id="t-follow">
+    <h3>③ 字跟著球出現：用別人的 x 座標決定造型<span class="k">偵測・運算</span></h3>
+    <p>「開場-字」有 7 個造型：<b>0</b> 是空白，<b>1～6</b> 依序是 O、GO、AGO、MAGO、AMAGO、TAMAGO。
+    它一直把造型換成「<b>球的 x 座標</b>的絕對值 ÷ 27，四捨五入，再 +1」→ 球滾得越左邊，數字越大，字就露出越多。</p>
+    <div class="grid2">
+      <div class="blkbox"><div class="cap">開場-字：當綠旗被點擊</div><div data-blk="2/開場-字/1"></div></div>
+      <div class="demo" data-demo="follow"><h4>🧪 小實驗：拉拉看球的 x 座標</h4>
+        <div class="mstage" data-k="st" style="background:#FFE1B0"></div>
+        <div class="slider"><label for="follow-x">球的 x</label><input id="follow-x" type="range" min="-160" max="210" step="1" value="-160" data-k="x"><output data-k="xv">-160</output></div>
+        <p class="readout" data-k="out" style="margin:4px 0 0"></p>
+      </div>
+    </div>
+    <div class="why">🤔 <b>為什麼要「+1」？</b>造型編號從 1 開始，但造型名字從 0 開始：第 1 個造型叫「0」、第 7 個叫「6」。
+    <b>絕對值</b>是把負號拿掉，−160 和 160 都變成 160。</div>
+    <div class="try"><b>✏ 改改看</b>：把小實驗的球拉到最右邊（x = 210），算出來是第幾個造型？Scratch 只有 7 個造型，編號超過 7 會怎樣？（小實驗會告訴你）</div>
+  </div>
+
+  <div class="tech" id="t-spring">
+    <h3>④ 彈簧放大：衝過頭再彈回來<span class="k">自訂積木・變數</span></h3>
+    <p>自訂積木「Q」讓球用<b>彈簧</b>的方式長到目標大小（110）。變數 Q 是「速度」，每一格：</p>
+    <p class="formula">新的 Q ＝（目標 − 尺寸）÷ 3 ＋ 舊的 Q × 0.8　→　尺寸改變 Q</p>
+    <ul>
+      <li><b>÷ 3</b>：離目標越遠，拉得越用力（像彈簧的力）</li>
+      <li><b>× 0.8</b>：每一格保留 8 成的速度，所以會<b>衝過頭</b>，再被拉回來</li>
+      <li>Q 四捨五入變成 0（速度幾乎停了）就結束</li>
+    </ul>
+    <div class="grid2">
+      <div class="blkbox"><div class="cap">定義 Q（參數是目標大小；原檔沒有幫參數取名字）</div><div data-blk="2/開場-球/3"></div>
+        <div class="cap" style="margin-top:10px">開場-球：當收到「開場-亮」</div><div data-blk="2/開場-球/2"></div></div>
+      <div class="demo" data-demo="spring"><h4>🧪 小實驗：彈簧的兩個數字</h4>
+        <canvas class="plot" data-k="cv" width="560" height="240" style="height:200px" aria-label="尺寸隨時間變化的折線圖"></canvas>
+        <div class="slider"><label for="sp-a">÷</label><input id="sp-a" type="range" min="2" max="10" step="0.5" value="3" data-k="a"><output data-k="av">3</output></div>
+        <div class="slider"><label for="sp-b">×</label><input id="sp-b" type="range" min="0.3" max="0.95" step="0.05" value="0.8" data-k="b"><output data-k="bv">0.8</output></div>
+        <div class="slider"><label for="sp-s">開始尺寸</label><input id="sp-s" type="range" min="60" max="140" step="0.25" value="107.75" data-k="s"><output data-k="sv">107.75</output></div>
+        <label class="chkline"><input type="checkbox" data-k="fix">改良版：速度<b>和</b>距離都很小才停，最後「尺寸設為 目標」</label>
+        <p class="readout" data-k="out" style="margin:4px 0 0"></p>
+      </div>
+    </div>
+    <div class="find">🔬 <b>測試時的小發現</b>：昀宸的原檔存檔時球的尺寸是 107.75，第一次播放，球長到大約 <b>121</b> 就停了，沒有回到 110。
+    因為彈簧「衝到最高點」的那一刻，速度剛好接近 0，「Q 四捨五入 = 0」就成立了。
+    再按一次綠旗，球從上次的 121 開始，這次會來回彈好幾下，停在另一個大小（測到約 115）。
+    把小實驗的「開始尺寸」拉到 107.75 和 121 看看，再勾「改良版」比較。你想得到其他修好的方法嗎？</div>
+  </div>
+
+  <div class="tech" id="t-switch">
+    <h3>⑤ 變數當開關、一起退場；圖層順序<span class="k">變數・外觀</span></h3>
+    <p>三個角色各有一段「<b>等待直到 開場-控制 = 1</b>」。球彈完、等 1 秒，把「開場-控制」設成 1，三個角色就<b>同時</b>開始退場：
+    亮度 +10、幻影 +10 一起做 10 次 → 一邊變白一邊變透明，最後藏起來。用廣播也可以做到，這裡示範的是另一種方法：<b>用變數當開關</b>。</p>
+    <div class="fullcode"><div class="row">
+      <div class="blkbox"><div class="cap">三個角色都有：退場</div><div data-blk="2/開場-背景/2"></div></div>
+      <div class="blkbox"><div class="cap">開場-背景：當綠旗被點擊（圖層）</div><div data-blk="2/開場-背景/0"></div></div>
+    </div></div>
+    <div class="why">🤔 <b>圖層</b>：「移到最上層」再「往後 2 層」，就能精準排出前後順序。背景往後 2 層、字往後 1 層、球在最上層 → 球會蓋在字上面，字蓋在背景上面。</div>
+  </div>
+
+  <details class="fullcode"><summary>📜 範例 2 的完整程式（照角色分開）</summary><div data-full="2"></div></details>
+</section>
+
+<!-- ================================================================ 範例 3 -->
+<section class="card lesson" id="ex3">
+  <header><span class="no">3</span><h2>彩光閃爍開場（開頭動畫3）</h2><span class="tag">遮罩・sin・計時器</span></header>
+  <p class="lead">TAMAGO CAT 的字裡面閃著彩色的光，一下變亮、一下變暗，配上音樂。程式很短，<b>秘密在造型怎麼畫</b>。</p>
+  <div class="grid2">
+    <div><div class="playerwrap"><iframe class="player" src="播放/範例3/index.html" title="範例 3 播放器" loading="lazy"></iframe></div>
+      <p class="mini">按 ▶ 開始（有音樂）。看不清楚？<a href="播放/範例3/index.html" target="_blank" rel="noopener">在新分頁開啟</a></p></div>
+    <div class="box"><h3>⏱ 時間軸</h3><ul class="tl">
+      <li><span class="s">0 秒</span><span>音樂開始，字裡面是彩色的</span></li>
+      <li><span class="s">約 1 秒</span><span>越來越亮，亮到全白（字好像不見了）</span></li>
+      <li><span class="s">約 3 秒</span><span>再慢慢變暗，顏色一直在換</span></li>
+      <li><span class="s">5 秒</span><span>彩色淡出，字跟著消失，只剩白色畫面</span></li>
+    </ul>
+    <div class="sprites" aria-label="角色"><span>🎭 開頭-字（上層）</span><span>🎭 開頭-底（下層）</span></div>
+    </div>
+  </div>
+  <p style="margin:12px 0 0"><a class="file dl" href="範例/範例3_閃爍開場_註解版.sb3" download>⬇ 範例3_閃爍開場_註解版.sb3</a>
+  <a class="file dl" href="範例/範例3_閃爍開場_原版.sb3" download>⬇ 原版</a></p>
+
+  <div class="tech" id="t-mask">
+    <h3>① 鏤空遮罩：白紙挖洞放上面<span class="k">造型・圖層</span></h3>
+    <p>「開頭-字」其實是<b>一整張白紙，TAMAGO CAT 的地方挖成洞</b>；「開頭-底」是一張彩色的圖，放在白紙下面一層。
+    我們只看得到洞裡面的彩色，所以看起來是「字在變色」。程式只要讓<b>底</b>變色，字就跟著變了。</p>
+    <div class="grid2">
+      <div class="demo" data-demo="mask"><h4>🧪 小實驗：把兩層拆開看</h4>
+        <div class="mstage" data-k="st"></div>
+        <div class="btnrow"><span class="seg" role="group" aria-label="顯示哪一層">
+          <button type="button" data-v="both" aria-pressed="true">疊起來</button><button type="button" data-v="top" aria-pressed="false">只看上層（白紙）</button><button type="button" data-v="base" aria-pressed="false">只看下層（彩色）</button></span></div>
+        <div class="slider"><label for="mask-dx">把白紙拉開</label><input id="mask-dx" type="range" min="0" max="200" step="1" value="0" data-k="dx"><output data-k="dxv">0</output></div>
+        <p style="margin:4px 0 0;font-size:.85rem;color:var(--ink2)">只看上層時，灰白格子的地方就是「洞」。</p>
+      </div>
+      <div class="box"><h3>怎麼畫一張挖洞的白紙？</h3><ol>
+        <li>在造型編輯器的<b>向量模式</b>，畫一個<b>比舞台還大</b>的白色長方形</li>
+        <li>拿<b>橡皮擦</b>，直接在白色長方形上「寫字」：向量模式的橡皮擦會把擦過的地方<b>挖空</b>（昀宸的字就是手寫的筆畫）</li>
+        <li>寫完以後，可以把舞台背景換成深色，檢查洞有沒有挖好</li>
+        <li>這個角色放最上層，彩色的角色往後 1 層</li>
+      </ol>
+      <p style="margin:.4em 0 0">底下的彩色圖可以換成會動的東西：彩虹、星空、一直捲動的花紋……字就會「裝」著這些東西。</p></div>
+    </div>
+    <div class="fullcode"><div class="row">
+      <div class="blkbox"><div class="cap">開頭-字：當綠旗被點擊</div><div data-blk="3/開頭-字/0"></div></div>
+      <div class="blkbox"><div class="cap">開頭-底：當收到「開始」（退場）</div><div data-blk="3/開頭-底/1"></div></div>
+    </div></div>
+  </div>
+
+  <div class="tech" id="t-sin">
+    <h3>② sin 呼吸閃爍＋計時器控制長度<span class="k">運算・偵測</span></h3>
+    <p>計時器重置後，5 秒內一直做：</p>
+    <p class="formula">顏色效果改變 sin（計時器 × 100）× 5　　亮度效果改變 sin（計時器 × 100）× 5</p>
+    <ul>
+      <li><b>sin</b> 會在 1 和 −1 之間來回（計時器 × 100 是角度，3.6 秒來回一次）</li>
+      <li>sin 是正的時候「改變」是加，負的時候是減 → 亮度<b>先一直變亮、再一直變暗</b>，像在呼吸；顏色也一直在換</li>
+      <li>亮度最多 100、最少 −100，到了就停在那裡，所以會「亮到全白」停一下</li>
+      <li>用<b>計時器 &gt; 5</b> 控制時間，不管電腦快或慢，片頭都剛好 5 秒</li>
+    </ul>
+    <div class="grid2">
+      <div class="blkbox"><div class="cap">開頭-底：當綠旗被點擊</div><div data-blk="3/開頭-底/0"></div></div>
+      <div class="demo" data-demo="sin"><h4>🧪 小實驗：sin 和亮度的變化</h4>
+        <canvas class="plot" data-k="cv" width="560" height="260" style="height:220px" aria-label="sin 曲線和亮度曲線"></canvas>
+        <div class="btnrow"><button class="btn" data-k="go">▶ 播放 5 秒</button><span class="readout" data-k="out"></span></div>
+        <p style="margin:4px 0 0;font-size:.85rem;color:var(--ink2)">藍線：sin（計時器 × 100）× 5（每一格改變多少）　橘線：累積起來的亮度。播放時，上面「鏤空遮罩」的小實驗也會跟著變色。</p>
+      </div>
+    </div>
+    <div class="try"><b>✏ 改改看</b>：把 × 100 改成 × 300，閃爍變快還是變慢？把「亮度」那塊拿掉，只留顏色，感覺有什麼不同？</div>
+  </div>
+
+  <details class="fullcode"><summary>📜 範例 3 的完整程式（照角色分開）</summary><div data-full="3"></div></details>
+</section>
+
+<!-- ================================================================ 做自己的片頭 -->
+<section class="card" id="mine">
+  <h2>✎ 做自己的片頭</h2>
+  <div class="grid2">
+    <div class="box"><h3>小清單</h3><div class="chk">
+      <label><input type="checkbox" data-save="m1">片頭有<b>主角</b>和<b>作品名稱</b></label>
+      <label><input type="checkbox" data-save="m2">至少用了 2 招（例如：從 0 長大＋Q彈）</label>
+      <label><input type="checkbox" data-save="m3">每一個效果做完，都把尺寸、效果設回原本的值</label>
+      <label><input type="checkbox" data-save="m4">片頭長度 3～6 秒，不會讓玩家等太久</label>
+      <label><input type="checkbox" data-save="m5">片頭結束會廣播一個訊息（例如「遊戲開始」），讓下一個畫面接著做</label>
+      <label><input type="checkbox" data-save="m6">按好幾次綠旗，每一次看起來都一樣</label>
+    </div></div>
+    <div class="box"><h3>組合建議</h3><ul>
+      <li><b>標題登場</b>：從 0 長大 → Q彈 → 亮晶晶分身</li>
+      <li><b>角色進場</b>：越來越慢地滑到定點 → 彈簧放大</li>
+      <li><b>文字特效</b>：鏤空遮罩＋底下的圖用 sin 變色</li>
+      <li><b>退場</b>：越掉越快，或亮度＋幻影一起淡出</li>
+    </ul>
+    <p style="margin:.4em 0 0">🧡 用了昀宸的技巧，記得在作品說明寫一句「片頭技巧參考昀宸的分享」，謝謝她願意不藏私！</p></div>
+  </div>
+</section>
+
+<footer>範例作者：昀宸｜程式經作者同意公開分享｜積木圖由原版 .sb3 自動轉出</footer>
+</main>
+</div>
+<script src="assets/blk.js"></script>
+<script src="assets/scripts.js"></script>
+<script src="assets/costumes.js"></script>
+<script src="assets/demos.js"></script>
+</body>
+</html>

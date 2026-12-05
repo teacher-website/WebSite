@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>停留三秒才選｜小貓送信記（手勢版）</title>
+<link rel="stylesheet" href="assets/blocks.css">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/dwell.css">
+</head>
+<body>
+<div class="layout">
+<nav class="side" aria-label="目錄">
+  <b>先看懂</b>
+  <a href="#idea"><span class="n">?</span>為什麼要停 3 秒</a>
+  <a href="#lab"><span class="n">▶</span>小實驗</a>
+  <a href="#diff"><span class="n">≠</span>和練習 8 差在哪</a>
+  <b>做出來</b>
+  <a href="#steps"><span class="n">1</span>改法六步</a>
+  <a href="#code"><span class="n">⌨</span>完整程式</a>
+  <a href="#nums"><span class="n">#</span>可以調的數字</a>
+  <a href="#oops"><span class="n">!</span>常見錯誤</a>
+  <a href="#dl"><span class="n">⬇</span>下載</a>
+</nav>
+
+<main>
+<section class="hero">
+  <h1>✋⏳ 停留三秒才選</h1>
+  <p>《小貓送信記》的左右選單改成：<b>手把準星移進左框或右框，連續停 3 秒，才算選好</b>，故事才繼續往下走。
+  準星外圈的綠色進度圈會一格一格亮起來，6 格滿就選到了。</p>
+  <div class="credit">📌 故事、導演表、「等玩家動作」<b>一行都不用改</b>，只換掉「動作偵測」（偵測員）、多一個「停留區」角色。
+  起點、手長的寫法和複賽練習 8 相同。</div>
+</section>
+
+<section class="card" id="idea">
+  <h2>為什麼要停 3 秒</h2>
+  <div class="grid2">
+    <div class="box"><h3>練習 8：一移就算</h3>
+      <p>手往左或往右移超過 1 個手長，<b>馬上</b>就選好。</p>
+      <ul><li>快，但手一揮、一抓頭、旁邊的人走過去，都可能<b>不小心選到</b>。</li>
+      <li>玩家不知道「要移多少才算」。</li></ul></div>
+    <div class="box ok"><h3>停留版：停滿 3 秒才算</h3>
+      <p>畫面上有<b>左框、右框</b>，準星跟著手跑；準星在框裡連續待 3 秒才選好。</p>
+      <ul><li>不小心晃過去不會選到；<b>中途離開框就從 0 重來</b>。</li>
+      <li>玩家看得到準星在哪、還要停多久（進度圈）。</li>
+      <li>攝影機偶爾漏一格（0.4 秒以內）不會歸零。</li></ul></div>
+  </div>
+</section>
+
+<section class="card" id="lab">
+  <h2>小實驗：自己停停看</h2>
+  <p class="lead">拖拉滑桿（或在灰色舞台上左右移動滑鼠）＝移動你的手。準星進框後停 3 秒試試看；也試試停 2 秒就離開、或按住「手離開鏡頭」。</p>
+  <div class="demo">
+    <canvas id="labStage" width="480" height="200" aria-label="停留選擇模擬舞台"></canvas>
+    <div class="slider"><label for="hand">手的位置（手腕離起點幾個手長）</label>
+      <input id="hand" type="range" min="-2.5" max="2.5" step="0.05" value="0"><output id="handOut">0.00</output></div>
+    <div class="btnrow">
+      <button class="btn" id="lost" type="button">✋ 按住＝手離開鏡頭</button>
+      <button class="btn ghost" id="reset" type="button">↺ 校正（重新開始選）</button>
+      <label class="chkline"><input type="checkbox" id="glitch"> 攝影機偶爾漏格（每秒漏 0.2 秒）</label>
+    </div>
+    <div class="readout" id="read"></div>
+  </div>
+  <p class="why">算法和 .sb3 裡的一模一樣：游標x＝偏移 × 100；|游標x| &gt; 120 才進框；區域空了就把「進入時間」設成現在；停留秒數＝計時器 − 進入時間 &gt; 3 → 選到。</p>
+</section>
+
+<section class="card" id="diff">
+  <h2>和練習 8 差在哪</h2>
+  <table class="t">
+    <thead><tr><th></th><th>練習 8（原本）</th><th>停留三秒版</th></tr></thead>
+    <tbody>
+      <tr><th>導演表、等玩家動作、故事</th><td colspan="2" class="same">完全一樣（一行都沒改）</td></tr>
+      <tr><th>偵測算出來的</th><td>偏移＝（手腕 x − 起點x）÷ 手長</td><td>游標x＝偏移 × 100（移 1 個手長＝100 步）</td></tr>
+      <tr><th>什麼時候算選到</th><td>偏移 &lt; −1 或 &gt; 1，馬上算</td><td>游標x &lt; −120 或 &gt; 120（在框裡），<b>連續 3 秒</b></td></tr>
+      <tr><th>選完要怎樣才能再選</th><td>回中間（已預備＝1）</td><td>下一次「等玩家動作」的校正會把起點重記（不用已預備）</td></tr>
+      <tr><th>抓不到手</th><td>準星藏起來</td><td>0.4 秒內照舊；超過才清空、藏準星</td></tr>
+      <tr><th>變數</th><td>起點x、手長、偏移、已預備</td><td>起點x、手長、<b>游標x、區域、進入時間、停留秒數、最後看到、正在選、軌道y</b></td></tr>
+      <tr><th>角色</th><td>動作偵測（準星 1 個造型）</td><td>動作偵測（準星0～準星6）＋<b>停留區</b>（左右框）</td></tr>
+      <tr><th>鍵盤 ← →</th><td colspan="2" class="same">一樣：按了馬上選（救急、老師測試用）</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="card" id="steps">
+  <h2>改法六步（從練習 8 完成版改起）</h2>
+  <p class="lead">口訣：<b class="chant">看手記時間、游標比手長、進框看一二零、空了就歸零、停滿三秒才算數</b></p>
+  <div id="stepList"></div>
+</section>
+
+<section class="card" id="code">
+  <h2>完整程式（從 .sb3 轉出來的積木）</h2>
+  <div class="seg" role="tablist" id="codeTabs"></div>
+  <div id="codeBox"></div>
+</section>
+
+<section class="card" id="nums">
+  <h2>可以調的數字</h2>
+  <table class="t">
+    <thead><tr><th>數字</th><th>在哪裡</th><th>意思</th><th>現場可以怎麼調</th></tr></thead>
+    <tbody>
+      <tr><td><b>3</b></td><td>動作偵測：停留秒數 &gt; 3</td><td>要停幾秒</td><td>低年級可改 2；記得進度圈「× 2」也要改（2 秒→ × 3，才會剛好 6 格）</td></tr>
+      <tr><td><b>120</b></td><td>動作偵測：游標x &lt; −120、&gt; 120</td><td>框的內側邊界</td><td>手移不太過去就改 100；停留區的框也要一起畫寬</td></tr>
+      <tr><td><b>100</b></td><td>游標x＝偏移 × 100</td><td>手移 1 個手長，準星走幾步</td><td>準星跑太慢改 120</td></tr>
+      <tr><td><b>0.4</b></td><td>計時器 − 最後看到 &gt; 0.4</td><td>抓不到手多久才算離開</td><td>攝影機很卡就改 0.6</td></tr>
+      <tr><td><b>−120／30</b></td><td>停留區：軌道y</td><td>框的高度（標題畫面放下面）</td><td>換故事時看選項牌在哪裡再調</td></tr>
+      <tr><td><b>−250、10</b></td><td>看得到手、手長 &gt; 10</td><td>和練習 8 一樣</td><td>不用改</td></tr>
+    </tbody>
+  </table>
+  <p class="why">要現場調的話，打開 <code>小貓送信記_停留三秒_顯示數值.sb3</code>：左上角會顯示 游標x、區域、停留秒數。</p>
+</section>
+
+<section class="card" id="oops">
+  <h2>常見錯誤</h2>
+  <div id="oopsList"></div>
+</section>
+
+<section class="card" id="dl">
+  <h2>下載</h2>
+  <div class="grid2">
+    <a class="file dl" href="範例/小貓送信記_停留三秒.sb3" download>📦 小貓送信記_停留三秒.sb3<br><small>完成版（不顯示變數）</small></a>
+    <a class="file dl" href="範例/小貓送信記_停留三秒_顯示數值.sb3" download>🔧 小貓送信記_停留三秒_顯示數值.sb3<br><small>左上角顯示 游標x、區域、停留秒數（現場調整用）</small></a>
+  </div>
+  <p class="why">在 stretch3（有 Handpose2Scratch 的 Scratch）打開；攝影機會自動開啟（鏡像）。沒有攝影機也能用鍵盤 ← → 看完。</p>
+</section>
+
+<footer>停留三秒選擇（小貓送信記・手勢版）｜故事與骨架：複賽架構練習 練習 8</footer>
+</main>
+</div>
+<script src="assets/blk.js"></script>
+<script src="assets/blocks.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

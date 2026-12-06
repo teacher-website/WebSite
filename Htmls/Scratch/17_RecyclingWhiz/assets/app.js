@@ -26,7 +26,7 @@
 
   // ---------------------------------------------------------------- 玩玩看
   var NOTE = {
-    '原版': '昀宸這一組交來的原作，一行都沒改。要攝影機（Facemesh 轉頭）。',
+    '原版': 'A02_09（模擬）交來的原作，一行都沒改。要攝影機（Facemesh 轉頭）。',
     '頭部': '頭部修正版：修好轉頭判斷、加過關條件、遊戲中顯示分數；沒有攝影機可以用 ← →。',
     '手勢': '手勢修正版：把手舉到鏡頭前，往左右移動開車；沒有攝影機可以用 ← →。'
   };
@@ -111,10 +111,11 @@
       g.clearRect(0, 0, 480, 210); g.fillStyle = '#E9F6EC'; g.fillRect(0, 0, 200, 210);
       if (!lost) {
         var r = +$('headR').value, nx = 100 + (0.5 - r) * 110;
+        // 頭寬＝206 的 x − 426 的 x 是正數 → 206 在畫面右邊、426 在左邊；頭轉左右變小＝鼻子靠近 206＝往右轉
         g.fillStyle = '#FFC64A'; g.strokeStyle = '#222'; g.lineWidth = 3;
         g.beginPath(); g.ellipse(100, 100, 62, 78, 0, 0, Math.PI * 2); g.fill(); g.stroke();
         g.fillStyle = '#222'; g.beginPath(); g.arc(nx - 18, 85, 4, 0, 7); g.arc(nx + 18, 85, 4, 0, 7); g.fill();
-        [[46, 118, '206'], [154, 118, '426']].forEach(function (p) { g.fillStyle = '#1E6E40'; g.beginPath(); g.arc(p[0], p[1], 6, 0, 7); g.fill(); g.font = 'bold 13px sans-serif'; g.fillText(p[2], p[0] - 12, p[1] + 22); });
+        [[46, 118, '426'], [154, 118, '206']].forEach(function (p) { g.fillStyle = '#1E6E40'; g.beginPath(); g.arc(p[0], p[1], 6, 0, 7); g.fill(); g.font = 'bold 13px sans-serif'; g.fillText(p[2], p[0] - 12, p[1] + 22); });
         g.fillStyle = '#E0557A'; g.beginPath(); g.arc(nx, 112, 7, 0, 7); g.fill(); g.fillStyle = '#B8325A'; g.fillText('2', nx - 4, 104);
       } else { g.fillStyle = '#777'; g.font = 'bold 18px sans-serif'; g.fillText('（看不到臉）', 45, 105); }
       drawRoad(g, 210, 20, 266, 170, car.x);

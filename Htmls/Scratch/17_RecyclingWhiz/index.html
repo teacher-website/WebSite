@@ -32,7 +32,7 @@
   <h1>♻️ 資源回收小達人：從題目到完成作品</h1>
   <p>複賽模擬題「遊戲一」：用<b>頭（或手）</b>控制資源回收車，接住掉下來的寶特瓶、鐵罐、牛奶盒、紙箱，躲開香蕉皮和蘋果核。
   這一頁拿一件真正的學生作品來拆解：先玩，再看懂它怎麼寫，再找出藏起來的錯誤、把它修好，最後把「轉頭」換成「移動手」。</p>
-  <span class="authors">作品：A02_09(模擬)</span>
+  <span class="authors">作品：A02_09（模擬）</span>
   <div class="credit">📌 畫面、字幕、選單、Q 彈特效都是作者自己做的，修正版<b>全部保留</b>，只改了會出錯的地方和題目缺的地方。
   改過的積木在積木圖上用<b>黃色框</b>標出來。</div>
   <img class="shot" src="assets/img/game.png" alt="遊戲畫面：回收車在草地上，上方有五顆愛心">
@@ -114,7 +114,9 @@
     <h4>小實驗①：轉轉頭，看「頭左右」</h4>
     <canvas class="lab" id="labHead" width="480" height="210" aria-label="轉頭模擬"></canvas>
     <div class="slider"><label for="headR">頭轉左右</label>
-      <input id="headR" type="range" min="0" max="1" step="0.01" value="0.5"><output id="headROut">0.50</output></div>
+      <input id="headR" class="rev" type="range" min="0" max="1" step="0.01" value="0.5"><output id="headROut">0.50</output></div>
+    <div class="ends"><span>← 頭往左轉</span><span>頭往右轉 →</span></div>
+    <p class="why">滑桿往右拉＝頭往右轉，「頭轉左右」的數字會<b>變小</b>（鼻子靠近 206 那一邊）。</p>
     <div class="btnrow">
       <span class="seg" id="headRule">
         <button type="button" data-v="0.1" aria-pressed="true">原版：中間區 0.1～0.7</button>
@@ -227,14 +229,14 @@
 <section class="card" id="dl">
   <h2>下載</h2>
   <div class="grid2">
-    <a class="file dl" href="範例/資源回收小達人_原版.sb3" download>📦 資源回收小達人_原版.sb3<br><small>昀宸這一組的原作（頭部）</small></a>
+    <a class="file dl" href="範例/資源回收小達人_原版.sb3" download>📦 資源回收小達人_原版.sb3<br><small>A02_09（模擬）的原作（頭部）</small></a>
     <a class="file dl" href="範例/資源回收小達人_頭部修正版.sb3" download>🔧 資源回收小達人_頭部修正版.sb3<br><small>修正錯誤＋過關條件＋鍵盤備用</small></a>
     <a class="file dl" href="範例/資源回收小達人_手勢修正版.sb3" download>✋ 資源回收小達人_手勢修正版.sb3<br><small>偵測換成 Handpose，其他和頭部修正版一樣</small></a>
   </div>
   <p class="why">用有 Facemesh2Scratch／Handpose2Scratch 的 Scratch（stretch3）打開；攝影機會在遊戲開始時打開（鏡像）。</p>
 </section>
 
-<footer>資源回收小達人（複賽模擬題・遊戲一）｜作品：A02_09(模擬)｜修正版與網頁：老師整理</footer>
+<footer>資源回收小達人（複賽模擬題・遊戲一）｜作品：A02_09（模擬）｜修正版與網頁：老師整理</footer>
 </main>
 </div>
 <script src="assets/blk.js"></script>

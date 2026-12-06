@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>資源回收小達人：從題目到完成作品</title>
+<link rel="stylesheet" href="assets/blocks.css">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/recycle.css">
+</head>
+<body>
+<div class="layout">
+<nav class="side" aria-label="目錄">
+  <b>先玩玩看</b>
+  <a href="#play"><span class="n">▶</span>玩玩看</a>
+  <a href="#task"><span class="n">✓</span>題目要求對照</a>
+  <b>看懂作品</b>
+  <a href="#roles"><span class="n">1</span>角色分工與流程</a>
+  <a href="#head"><span class="n">2</span>轉頭怎麼判斷</a>
+  <a href="#car"><span class="n">3</span>回收車怎麼開</a>
+  <a href="#items"><span class="n">4</span>掉下來的東西</a>
+  <b>修好它、換成手</b>
+  <a href="#fix"><span class="n">🔧</span>修了什麼</a>
+  <a href="#hand"><span class="n">✋</span>換成手勢版</a>
+  <a href="#find"><span class="n">💡</span>小發現</a>
+  <a href="#check"><span class="n">☐</span>自我檢核</a>
+  <a href="#dl"><span class="n">⬇</span>下載</a>
+</nav>
+
+<main>
+<section class="hero">
+  <h1>♻️ 資源回收小達人：從題目到完成作品</h1>
+  <p>複賽模擬題「遊戲一」：用<b>頭（或手）</b>控制資源回收車，接住掉下來的寶特瓶、鐵罐、牛奶盒、紙箱，躲開香蕉皮和蘋果核。
+  這一頁拿一件真正的學生作品來拆解：先玩，再看懂它怎麼寫，再找出藏起來的錯誤、把它修好，最後把「轉頭」換成「移動手」。</p>
+  <span class="authors">作品：A02_09(模擬)</span>
+  <div class="credit">📌 畫面、字幕、選單、Q 彈特效都是作者自己做的，修正版<b>全部保留</b>，只改了會出錯的地方和題目缺的地方。
+  改過的積木在積木圖上用<b>黃色框</b>標出來。</div>
+  <img class="shot" src="assets/img/game.png" alt="遊戲畫面：回收車在草地上，上方有五顆愛心">
+</section>
+
+<section class="card" id="play">
+  <h2>玩玩看</h2>
+  <div class="seg ptabs" role="tablist" id="playTabs">
+    <button type="button" data-p="原版" aria-pressed="true">原版（頭部）</button>
+    <button type="button" data-p="頭部" aria-pressed="false">頭部修正版</button>
+    <button type="button" data-p="手勢" aria-pressed="false">手勢修正版</button>
+  </div>
+  <div class="playerwrap"><iframe class="player" id="player" title="資源回收小達人播放器" src="播放/原版/index.html" allow="camera"></iframe></div>
+  <p class="mini" id="playNote"></p>
+  <div class="why">玩法：按「開始」→ 開場動畫（點一下可以跳過）→ 用滑鼠點選單上的「遊戲一」→ 看說明 → 點一下開始。
+  原版<b>一定要攝影機</b>；修正版沒有攝影機也能用鍵盤 <kbd>←</kbd> <kbd>→</kbd> 開車（先點一下舞台）。</div>
+</section>
+
+<section class="card" id="task">
+  <h2>題目要求對照</h2>
+  <table class="t">
+    <thead><tr><th>題目要求</th><th>原版</th><th>修正版</th></tr></thead>
+    <tbody>
+      <tr><th>一、至少 2 種頭部（或手部）動作控制回收車；沒有動作時停在原地</th>
+        <td class="n">⚠ 左轉、右轉都有，但<b>右轉很難轉到</b>；臉離開鏡頭車子會自己往左開</td>
+        <td class="y">✓ 左右一樣好轉；抓不到臉（手）車子停住</td></tr>
+      <tr><th>二、至少 3 種可回收物＋1 種不可回收物；可回收加分、不可回收扣生命</th>
+        <td class="y">✓ 寶特瓶、鐵罐、牛奶、紙箱；香蕉皮、蘋果核<br><small>（有 1/4 的不可回收物是看不見的空白造型）</small></td>
+        <td class="y">✓ 不可回收物都看得到</td></tr>
+      <tr><th>三、至少兩關、每關開始前有說明；第二關更快或更多；<b>自訂過關條件</b>和結束條件</th>
+        <td class="n">⚠ 說明有、第二關更快更多；<b>沒有過關條件</b>（遊戲一、二是選單上兩個分開的遊戲）</td>
+        <td class="y">✓ 遊戲一 10 分過關 → 遊戲二說明；遊戲二 15 分過關 → 結局；說明上寫出過關條件</td></tr>
+      <tr><th>四、結束時顯示分數，可以再挑戰</th>
+        <td class="y">✓ 顯示分數和最高分，回選單再玩</td>
+        <td class="y">✓ 另外<b>遊戲中</b>右上角也顯示分數</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="card" id="roles">
+  <h2>1　角色分工與流程</h2>
+  <p class="lead">作者用角色名稱前面的「遊戲//」「後臺//」「裝飾//」分類，一眼就知道誰負責什麼。這是很好的習慣。</p>
+  <table class="t">
+    <thead><tr><th>角色</th><th>負責</th></tr></thead>
+    <tbody>
+      <tr><th>遊戲//回收車</th><td>看臉（偵測）、決定往左或往右、加速減速、不超出畫面、魚眼 Q 彈</td></tr>
+      <tr><th>遊戲//可回收物品、遊戲//不可回收物品</th><td>本體每隔一段隨機時間「建立分身」；分身從上面掉下來，碰到回收車就廣播「得分」或「扣生命」</td></tr>
+      <tr><th>後臺//控制分數和遊戲</th><td>遊戲開始時設定生命、分數、挑戰次數；收到「得分」「扣生命」改變數；<b>等待直到生命用完 → 廣播 結束</b></td></tr>
+      <tr><th>字幕</th><td>自訂積木「字幕」：<b>一個字一個造型</b>，用分身一個字一個字排出來。開場動畫、說明、分數、結局都靠它</td></tr>
+      <tr><th>遊戲//選單、遊戲//生命、裝飾//背景、裝飾//轉場、遊戲//結束練習</th><td>選單按鈕（滑鼠移上去會放大搖擺）、愛心、會跟著車子移動的背景、轉場、練習模式的離開按鈕</td></tr>
+    </tbody>
+  </table>
+  <h3 style="margin-top:14px">原版的流程</h3>
+  <div class="flow">
+    <span class="node">開場動畫</span><span class="arr">→</span><span class="node">選單</span><span class="arr">→</span>
+    <span class="node">遊戲一說明</span><span class="arr">→</span><span class="node">遊戲一</span><span class="arr">→</span>
+    <span class="node">生命用完：分數</span><span class="arr">→</span><span class="node">選單</span>
+  </div>
+  <h3 style="margin-top:10px">修正版的流程（多了過關）</h3>
+  <div class="flow">
+    <span class="node">選單</span><span class="arr">→</span><span class="node">遊戲一說明</span><span class="arr">→</span><span class="node">遊戲一</span><span class="arr">→</span>
+    <span class="node new">10 分：過關!</span><span class="arr">→</span><span class="node">遊戲二說明</span><span class="arr">→</span><span class="node">遊戲二</span><span class="arr">→</span>
+    <span class="node new">15 分：過關!</span><span class="arr">→</span><span class="node">結局</span>
+  </div>
+  <p class="why">沒過關（生命先用完）就和原版一樣：顯示分數和最高分 → 回選單，可以再挑戰。選單上也還是可以直接選遊戲二。</p>
+</section>
+
+<section class="card" id="head">
+  <h2>2　轉頭怎麼判斷</h2>
+  <p class="lead">Facemesh 的臉上有 468 個點。作者用三個點：<b>206</b>（一邊臉頰）、<b>426</b>（另一邊臉頰）、<b>2</b>（鼻子下面）。</p>
+  <ul>
+    <li><b>頭寬</b>＝ 206 的 x − 426 的 x（兩邊臉頰的距離）</li>
+    <li><b>頭轉左右</b>＝（206 的 x − 鼻子的 x）÷ 頭寬　→　正面約 0.5，往一邊轉變小、往另一邊轉變大</li>
+    <li>除以頭寬＝<b>用比例</b>：坐得離鏡頭遠或近，數字都一樣。這一步作者做得很好！</li>
+  </ul>
+  <div class="blks"><div class="blkbox"><div class="cap">原版：回收車的偵測程式</div><div data-blk="原版|偵測"></div></div></div>
+
+  <div class="demo">
+    <h4>小實驗①：轉轉頭，看「頭左右」</h4>
+    <canvas class="lab" id="labHead" width="480" height="210" aria-label="轉頭模擬"></canvas>
+    <div class="slider"><label for="headR">頭轉左右</label>
+      <input id="headR" type="range" min="0" max="1" step="0.01" value="0.5"><output id="headROut">0.50</output></div>
+    <div class="btnrow">
+      <span class="seg" id="headRule">
+        <button type="button" data-v="0.1" aria-pressed="true">原版：中間區 0.1～0.7</button>
+        <button type="button" data-v="0.3" aria-pressed="false">修正：中間區 0.3～0.7</button>
+      </span>
+      <button class="btn" id="headLost" type="button" aria-pressed="false">🙈 臉離開鏡頭</button>
+    </div>
+    <div class="readout" id="headRead"></div>
+  </div>
+  <div class="try"><b>試試看：</b>選「原版」，把滑桿拉到 0.2（往右轉）：車子不動！再拉到 0.05 才會動。往左只要到 0.75 就會動。為什麼？</div>
+  <details><summary>答案</summary>
+    <p>三個「如果」是<b>依序</b>執行的：第一個把 0.2 判成「右」，但第三個「如果 頭轉左右 &gt; 0.1 且 &lt; 0.7 → 設為空的」也成立，
+    又把「右」改回空的。所以 0.1～0.3 之間永遠是空的。把 0.1 改成 0.3，中間區就是 0.3～0.7，左右兩邊一樣寬。</p>
+    <p>按「臉離開鏡頭」：頭寬＝0，0 ÷ 0 <b>不是數字</b>。Scratch 比大小時，只要有一邊不是數字，就改成<b>比文字</b>，
+    「NaN」和「0.7」比文字，結果「NaN &gt; 0.7」成立 → 頭左右＝左。修正版在最後加「如果 頭寬 &lt; 5 → 頭左右 設為 空的」。</p>
+  </details>
+</section>
+
+<section class="card" id="car">
+  <h2>3　回收車怎麼開</h2>
+  <p class="lead">作者沒有直接「x 改變 10」，而是用一個<b>速度變數</b>「回收車移動」：頭轉了就設成 10 或 −10，每一格再 × 0.9 慢慢減速。
+  另一段程式每一格「x 改變 回收車移動」，超過 ±184 就拉回來。開起來有加速、滑行的感覺。</p>
+  <div class="blks">
+    <div class="blkbox"><div class="cap">決定速度（原版）</div><div data-blk="原版|速度"></div></div>
+    <div class="blkbox"><div class="cap">照速度移動、不超出畫面（原版）</div><div data-blk="原版|移動"></div></div>
+  </div>
+  <div class="demo">
+    <h4>小實驗②：放開之後滑多遠？</h4>
+    <canvas class="lab" id="labCar" width="480" height="120" aria-label="回收車滑行模擬"></canvas>
+    <div class="slider"><label for="fric">每一格速度 ×</label>
+      <input id="fric" type="range" min="0.5" max="0.95" step="0.05" value="0.9"><output id="fricOut">0.90</output></div>
+    <div class="btnrow"><button class="btn" id="drive" type="button">按住＝頭往右轉</button></div>
+    <div class="readout" id="carRead"></div>
+  </div>
+  <div class="try"><b>想一想：</b>題目說「沒有做動作時，回收車要停在原地」。× 0.9 放開後還會滑約 80 步，× 0.7 約 16 步。
+  可是 × 0.7 開起來最快也只有 7 步一格。你會選多少？（修正版保留作者的 0.9）</div>
+</section>
+
+<section class="card" id="items">
+  <h2>4　掉下來的東西</h2>
+  <p class="lead">可回收物品的本體每隔 0～5 秒（遊戲二 0～3 秒）建立一個分身。分身一出生就換一個隨機造型、從上面隨機的 x 掉下來，
+  <b>越掉越快</b>（每一格速度再 −0.5），落地後 Q 彈一下再消失。另一段分身程式「等待直到 碰到回收車」→ 廣播 得分。</p>
+  <div class="blks">
+    <div class="blkbox"><div class="cap">可回收物品：分身掉下來（原版）</div><div data-blk="原版|可回收掉落"></div></div>
+    <div class="blkbox"><div class="cap">可回收物品：碰到回收車就得分（原版）</div><div data-blk="原版|可回收得分"></div></div>
+  </div>
+  <div class="demo">
+    <h4>小實驗③：造型換成（隨機取數）</h4>
+    <p>不可回收物品的造型只有 3 個（「香蕉2」畫的其實是蘋果核）：</p>
+    <div class="costumes" id="costumeList"></div>
+    <div class="btnrow">
+      <button class="btn" type="button" id="drop4">原版：隨機 1 到 4，掉 20 個</button>
+      <button class="btn ghost" type="button" id="drop2">修正：隨機 1 到 2，掉 20 個</button>
+    </div>
+    <div class="pile" id="pile" aria-live="polite"></div>
+    <div class="readout" id="pileRead"></div>
+  </div>
+  <div class="find">「造型換成」放<b>數字</b>＝第幾個造型。超過造型數量會<b>繞回第 1 個</b>（4 → 香蕉）。
+  第 3 個「控制」是空白的，是作者給本體用的（本體不掉下來、只負責生分身），所以抽到 3 的分身<b>看不見卻會扣生命</b>。可回收物品有 4 個東西＋控制，隨機 1 到 4 剛好沒問題。</div>
+</section>
+
+<section class="card" id="fix">
+  <h2>🔧 修了什麼</h2>
+  <p class="lead">左邊是原版、右邊是修正版（黃框＝改過的積木）。每一個都用電腦實際玩過、確認原版真的會出錯、修正版真的好了。</p>
+  <div id="fixList"></div>
+</section>
+
+<section class="card" id="hand">
+  <h2>✋ 換成手勢版</h2>
+  <p class="lead">只換「偵測」那一段，<b>回收車怎麼開、分數、字幕、選單全部不用改</b>：偵測最後一樣是把「左」「右」或空的寫進一個變數（手勢版叫「手左右」）。</p>
+  <ul>
+    <li>遊戲開始：<b>起點x 設為 無</b>。第一次看到手的時候，把手腕 x 記成起點（＝中間）</li>
+    <li><b>手長</b>＝第 10 點（中指根）的 y − 手腕的 y；<b>偏移</b>＝（手腕 x − 起點x）÷ 手長</li>
+    <li>偏移 &lt; −0.5 → 左；&gt; 0.5 → 右；中間 → 空的。<b>看不到手 → 空的</b>（車子停住）</li>
+    <li>和複賽練習 8 背的一樣：<span class="chant">用比例、跟起點比、看不到就停</span></li>
+  </ul>
+  <div class="blks">
+    <div class="blkbox"><div class="cap">手勢修正版：回收車的偵測程式</div><div data-blk="手勢|偵測"></div></div>
+  </div>
+  <div class="demo">
+    <h4>小實驗④：移動手</h4>
+    <canvas class="lab" id="labHand" width="480" height="180" aria-label="手勢模擬"></canvas>
+    <div class="slider"><label for="handX">手的位置</label>
+      <input id="handX" type="range" min="-2" max="2" step="0.05" value="0"><output id="handXOut">0.00</output></div>
+    <div class="btnrow">
+      <button class="btn" id="handLost" type="button" aria-pressed="false">✋ 手離開鏡頭</button>
+      <button class="btn ghost" id="handStart" type="button">↺ 再玩一次（重記起點）</button>
+    </div>
+    <div class="readout" id="handRead"></div>
+  </div>
+  <div class="try"><b>試試看：</b>先把手移到右邊 1.5，再按「再玩一次」：起點變成現在的位置，車子不會一開始就自己跑。</div>
+  <div class="find">手勢版的說明字幕改成「手往左右移」。字幕系統是<b>一個字一個造型</b>，所以「手」「移」（還有過關用的「拿」「關」）要先補造型，
+  不然那個字會變成第一個造型。開場動畫的圖還是轉頭的頭，想換的話可以自己重畫「動畫5」「動畫6」兩個背景。</div>
+</section>
+
+<section class="card" id="find">
+  <h2>💡 小發現（沒有改，可以想想看）</h2>
+  <div class="find"><b>生命用「造型換成 生命值」</b>：愛心造型取名「1」～「5」，剛好也是第 1～5 個，所以放數字也對。
+  但生命變成 0 的那一瞬間，「第 0 個造型」會繞到最後一個（5 顆心）——因為馬上就藏起來，所以看不到。</div>
+  <div class="find"><b>造型名稱「香蕉2」畫的其實是蘋果核</b>：程式裡看到「香蕉2」會以為是另一種香蕉皮。造型名稱和畫的東西一樣（例如「蘋果核」），別人（和比賽評審）讀程式才看得懂。</div>
+  <div class="find"><b>選單和「(點擊)」都用滑鼠</b>：這是 AI 互動組，可以試試看選單也能用轉頭（或手）選，比賽時更有感覺。</div>
+  <div class="find"><b>說明畫面要等字都出來才能點</b>：字還在一個一個出現時，點了沒有反應。「(點擊)」是最後一行，看到它再點就對了。</div>
+</section>
+
+<section class="card" id="check">
+  <h2>☐ 自我檢核（自己的作品也可以用）</h2>
+  <div class="chk" id="checkList"></div>
+</section>
+
+<section class="card" id="dl">
+  <h2>下載</h2>
+  <div class="grid2">
+    <a class="file dl" href="範例/資源回收小達人_原版.sb3" download>📦 資源回收小達人_原版.sb3<br><small>昀宸這一組的原作（頭部）</small></a>
+    <a class="file dl" href="範例/資源回收小達人_頭部修正版.sb3" download>🔧 資源回收小達人_頭部修正版.sb3<br><small>修正錯誤＋過關條件＋鍵盤備用</small></a>
+    <a class="file dl" href="範例/資源回收小達人_手勢修正版.sb3" download>✋ 資源回收小達人_手勢修正版.sb3<br><small>偵測換成 Handpose，其他和頭部修正版一樣</small></a>
+  </div>
+  <p class="why">用有 Facemesh2Scratch／Handpose2Scratch 的 Scratch（stretch3）打開；攝影機會在遊戲開始時打開（鏡像）。</p>
+</section>
+
+<footer>資源回收小達人（複賽模擬題・遊戲一）｜作品：A02_09(模擬)｜修正版與網頁：老師整理</footer>
+</main>
+</div>
+<script src="assets/blk.js"></script>
+<script src="assets/scripts.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

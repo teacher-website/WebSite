@@ -1,0 +1,55 @@
+/* 資源回收小達人：本頁樣式（共用 site.css 的版型，主色換成回收綠） */
+:root{ --bg:#F3F8F2; --paper:#FFFFFF; --paper2:#E3F2E6; --ink:#1F3326; --ink2:#4E6655; --line:#CFE6D5;
+  --pu:#2E9A5C; --pu-d:#1E6E40; --pu-l:#A9DDBE; --shadow:0 8px 22px rgba(30,110,64,.12); }
+@media (prefers-color-scheme: dark){ :root{ --bg:#111A14; --paper:#18241C; --paper2:#213328; --ink:#E6F4EA; --ink2:#A9C7B2; --line:#2F4A39;
+  --pu:#5CCB8A; --pu-d:#9BE7BB; --pu-l:#2F5A42; --shadow:0 8px 22px rgba(0,0,0,.4); } }
+.hero{background:linear-gradient(135deg,#145C34,#2E9A5C)}
+.hero .authors{background:rgba(255,255,255,.18);color:#fff}
+.btn,.btn:active{background:#1E7A45;box-shadow:0 3px 0 #0F4A28}
+@media (prefers-color-scheme: dark){ .btn{background:#1E7A45} }
+.btn.ghost{background:var(--paper2);color:var(--pu-d);box-shadow:0 3px 0 var(--line)}
+.side a .n{background:#1E7A45}
+.seg button[aria-pressed=true]{background:#1E7A45;color:#fff}
+.box.ok{background:color-mix(in srgb,var(--ok) 14%,var(--paper2))}
+.box.bad{background:color-mix(in srgb,var(--no) 12%,var(--paper2))}
+.box ul{margin-top:6px}
+.hero .shot{display:block;max-width:420px;width:100%;border-radius:14px;margin:12px 0 0;box-shadow:var(--shadow)}
+.authors{display:inline-block;margin-top:8px;background:var(--paper2);border-radius:999px;padding:3px 14px;font-weight:800;color:var(--pu-d)}
+td.y{color:var(--ok);font-weight:800} td.n{color:var(--no);font-weight:800}
+canvas.lab{display:block;width:100%;max-width:640px;height:auto;margin:0 auto 6px;border-radius:12px;background:#BFE7C9;touch-action:none}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.btn[aria-pressed=true]{background:#B8325A;box-shadow:0 3px 0 #7A1F3B}
+.readout{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.95rem}
+.readout b{color:var(--ink)}
+.readout .bad{color:var(--no);font-weight:800}
+.readout .good{color:var(--ok);font-weight:800}
+.blks{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;margin-top:8px}
+.blks .blkbox{max-width:100%;overflow-x:auto}
+.fix{border:2px solid var(--line);border-radius:16px;padding:12px 16px;margin:14px 0;background:var(--paper)}
+.fix h3{display:flex;align-items:center;gap:8px;font-size:1.05rem;margin-bottom:4px}
+.fix h3 .no{display:inline-grid;place-items:center;flex:0 0 1.8em;height:1.8em;border-radius:50%;background:var(--pu);color:#fff;font-size:.9rem}
+.fix h3 .k{font-size:.75rem;font-weight:800;border-radius:999px;padding:1px 9px;background:var(--paper2);color:var(--pu-d)}
+.fix .cols{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
+@media(max-width:860px){.fix .cols{grid-template-columns:1fr}}
+.fix .cols>div>b{display:block;font-size:.85rem;margin-bottom:4px}
+.fix .before>b{color:var(--no)} .fix .after>b{color:var(--ok)}
+.pile{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;min-height:52px}
+.pile span{width:46px;height:46px;border-radius:10px;background:var(--paper2);display:grid;place-items:center;border:2px solid var(--line)}
+.pile span img{max-width:40px;max-height:40px}
+.pile span.blank{border:2px dashed var(--no);background:transparent}
+.pile span.blank::after{content:"？";color:var(--no);font-weight:900}
+.costumes{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.costumes figure{margin:0;text-align:center;font-size:.85rem;background:var(--paper2);border-radius:12px;padding:6px 10px;min-width:72px}
+.costumes figure img{height:42px;display:block;margin:0 auto 2px}
+.costumes figure .num{font-weight:900;color:var(--pu-d)}
+.costumes figure.blank .im{height:42px;border:2px dashed var(--no);border-radius:8px;margin-bottom:2px}
+.ptabs{margin:6px 0 10px}
+.chant{color:var(--pu-d);background:var(--paper2);padding:2px 8px;border-radius:8px;line-height:1.9}
+.flow .node.new{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--paper))}
+/* 擴充功能積木（Facemesh2Scratch／Handpose2Scratch）：blocks.css 沒有 ext 顏色 */
+.sb.ext{background:#0FBD8C;box-shadow:0 3px 0 #0B8E69;color:#fff}
+.rp.ext,.bl.ext,.cwrap.ext>.chead,.cwrap.ext>.cfoot{background:#0FBD8C;color:#fff}
+/* 修正版改過的積木：黃色外框 */
+.bscript .sb.hl,.bscript .cwrap.hl>.chead{outline:3px solid #FFC800;outline-offset:2px}
+.blkbox{max-width:100%;overflow-x:auto}
+.fix .cols>div{min-width:0}

@@ -71,13 +71,13 @@
   });
 
   // ---------------------------------------------------------------- 共用：回收車（作者的算法：設成 ±10、每格 × f、超過 ±184 拉回）
-  function Car(f) { this.x = 0; this.v = 0; this.f = f || 0.9; }
+  function Car(f) { this.x = 0; this.v = 0; this.f = f || 0.9; this.face = 90; }   // face：面朝 90（右）／−90（左），迴轉方式「左-右」
   Car.prototype.step = function (dir) {
-    if (dir === '右') this.v = 10; if (dir === '左') this.v = -10;
+    if (dir === '右') { this.v = 10; this.face = 90; } if (dir === '左') { this.v = -10; this.face = -90; }
     this.v *= this.f; this.x += this.v;
     if (this.x > 184) this.x = 184; if (this.x < -184) this.x = -184;
   };
-  function drawRoad(g, x0, y0, w, h, carX) {
+  function drawRoad(g, x0, y0, w, h, carX, face) {
     g.fillStyle = '#CFEFF7'; g.fillRect(x0, y0, w, h);                                  // 天空
     g.fillStyle = '#7CCB6A'; g.fillRect(x0, y0 + h * 0.55, w, h * 0.45);                // 草地
     g.fillStyle = '#8A8A8A'; g.fillRect(x0, y0 + h - 10, w, 10);                        // 路
@@ -85,7 +85,10 @@
     g.fillStyle = 'rgba(0,0,0,.45)'; g.font = 'bold 12px sans-serif'; g.fillText('x 0', x0 + w / 2 + 4, y0 + 14);
     // car.svg 是 314×267 的造型，車子只在 (100,200)～(212,268) 這一塊（造型中心在車子下方）
     var cw = 0.2 * w, ch = cw * 68 / 112, cx = x0 + (carX + 240) / 480 * w;
-    if (CAR.complete && CAR.naturalWidth) g.drawImage(CAR, 100, 200, 112, 68, cx - cw / 2, y0 + h - 8 - ch, cw, ch);
+    if (CAR.complete && CAR.naturalWidth) {   // 面朝 −90＋「左-右」＝左右翻轉（車頭朝左）
+      g.save(); g.translate(cx, 0); if (face === -90) g.scale(-1, 1);
+      g.drawImage(CAR, 100, 200, 112, 68, -cw / 2, y0 + h - 8 - ch, cw, ch); g.restore();
+    }
     else { g.fillStyle = '#fff'; g.fillRect(cx - cw / 2, y0 + h - 30, cw, 20); }
   }
   function loop(fn) { var last = 0; (function tick(t) { if (t - last > 1000 / 30 - 2) { last = t; fn(); } requestAnimationFrame(tick); })(0); }
@@ -118,7 +121,7 @@
         [[46, 118, '426'], [154, 118, '206']].forEach(function (p) { g.fillStyle = '#1E6E40'; g.beginPath(); g.arc(p[0], p[1], 6, 0, 7); g.fill(); g.font = 'bold 13px sans-serif'; g.fillText(p[2], p[0] - 12, p[1] + 22); });
         g.fillStyle = '#E0557A'; g.beginPath(); g.arc(nx, 112, 7, 0, 7); g.fill(); g.fillStyle = '#B8325A'; g.fillText('2', nx - 4, 104);
       } else { g.fillStyle = '#777'; g.font = 'bold 18px sans-serif'; g.fillText('（看不到臉）', 45, 105); }
-      drawRoad(g, 210, 20, 266, 170, car.x);
+      drawRoad(g, 210, 20, 266, 170, car.x, car.face);
       var dirTxt = j.d === '' ? '（空的）' : j.d;
       var bad = (lost && j.d === '左') || (!lost && +$('headR').value < 0.3 && j.d === '');
       $('headRead').innerHTML = '<span>頭寬 <b>' + j.w + '</b></span><span>頭轉左右 <b>' + j.r + '</b></span><span>頭左右 <b class="' + (bad ? 'bad' : '') + '">' + dirTxt + '</b></span>' +
@@ -130,7 +133,7 @@
   (function () {
     var cv = $('labCar'), g = cv.getContext('2d'), car = new Car(0.9), hold = false, rel = null, msg = '按住按鈕開車，放開看它滑多遠';
     var btn = $('drive');
-    function down(e) { e.preventDefault(); hold = true; rel = null; car.x = -200; car.v = 0; }
+    function down(e) { e.preventDefault(); hold = true; rel = null; car.x = -200; car.v = 0; car.face = 90; }
     function up() { if (hold) { hold = false; rel = car.x; } }
     btn.addEventListener('pointerdown', down); window.addEventListener('pointerup', up);
     btn.addEventListener('keydown', function (e) { if (e.key === ' ' || e.key === 'Enter') { if (!hold) down(e); } });
@@ -140,7 +143,7 @@
       car.f = +$('fric').value; $('fricOut').textContent = car.f.toFixed(2);
       car.step(hold ? '右' : '');
       if (rel !== null && Math.abs(car.v) < 0.05) { msg = car.x >= 184 ? '撞到右邊了，按短一點再試' : '放開後滑了 ' + Math.round(car.x - rel) + ' 步'; }
-      g.clearRect(0, 0, 480, 120); drawRoad(g, 0, 0, 480, 120, car.x);
+      g.clearRect(0, 0, 480, 120); drawRoad(g, 0, 0, 480, 120, car.x, car.face);
       if (rel !== null) { var rx = (rel + 240); g.strokeStyle = '#E0557A'; g.setLineDash([5, 4]); g.beginPath(); g.moveTo(rx, 10); g.lineTo(rx, 110); g.stroke(); g.setLineDash([]); }
       $('carRead').innerHTML = '<span>最快 <b>' + (10 * car.f).toFixed(1) + '</b> 步／格</span><span>放開後理論上滑 <b>' + theory(car.f) + '</b> 步</span><span><b>' + msg + '</b></span>';
     });
@@ -172,7 +175,7 @@
   (function () {
     var cv = $('labHand'), g = cv.getContext('2d'), car = new Car(0.9), lost = false, start = null;
     $('handLost').addEventListener('click', function () { lost = !lost; this.setAttribute('aria-pressed', lost); this.textContent = lost ? '✋ 手回來' : '✋ 手離開鏡頭'; });
-    $('handStart').addEventListener('click', function () { start = null; car.x = 0; car.v = 0; });
+    $('handStart').addEventListener('click', function () { start = null; car.x = 0; car.v = 0; car.face = 90; });
     loop(function () {
       var hx = +$('handX').value, d = '', off = null;
       $('handXOut').textContent = hx.toFixed(2);
@@ -190,7 +193,7 @@
       if (start !== null) { g.strokeStyle = '#1E6E40'; g.setLineDash([4, 4]); g.beginPath(); g.moveTo(X(start), 15); g.lineTo(X(start), 165); g.stroke(); g.setLineDash([]); g.fillStyle = '#1E6E40'; g.font = 'bold 12px sans-serif'; g.fillText('起點', X(start) - 12, 14); }
       if (!lost) { g.font = '40px sans-serif'; g.fillText('✋', X(hx) - 20, 110); }
       else { g.fillStyle = '#777'; g.font = 'bold 16px sans-serif'; g.fillText('（看不到手）', 50, 100); }
-      drawRoad(g, 210, 10, 266, 160, car.x);
+      drawRoad(g, 210, 10, 266, 160, car.x, car.face);
       $('handRead').innerHTML = '<span>起點x <b>' + (start === null ? '無' : start.toFixed(2)) + '</b></span><span>偏移 <b>' + (off === null ? '—' : off.toFixed(2)) + '</b> 手長</span>' +
         '<span>手左右 <b>' + (d || '（空的）') + '</b></span><span>車子 x <b>' + Math.round(car.x) + '</b></span>';
     });
